@@ -103,10 +103,12 @@ In this example we serve all of our static files at '/', and look for these file
 ##Logging
 
 Leaps currently only sends log events to stdout. Leaps supports four log levels:
+```
 0 - Only log errors
 1 - Log warnings and errors
 2 - Log general information, warnings and errors
 3 - Log every event, even minor ones
+```
 
 To set the level the config option is:
 
