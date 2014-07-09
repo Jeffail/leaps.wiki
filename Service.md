@@ -64,7 +64,7 @@ Here is a list of all currently supported storage options and how to configure t
 	}
 	```
 
-- ###PostgreSQL Example
+- ###PostgreSQL Example
 	Using default db_table values
 	```JavaScript
 	{
