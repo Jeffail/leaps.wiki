@@ -27,20 +27,20 @@ Keeping documents in memory, however, will very quickly consume your resources. 
 Here is a list of all currently supported storage options and how to configure them.
 
 - ###Files
-	Leaps will happily store documents in basic files. To configure this you specify 'file' as the type and simply give a directory path to place the documents in like so:
+Leaps will happily store documents in basic files. To configure this you specify 'file' as the type and simply give a directory path to place the documents in like so:
 	```JavaScript
 	{
-			"curator": {
-					"storage": {
-							"type": "file",
-							"store_directory": "./test"
-					}
+		"curator": {
+			"storage": {
+				"type": "file",
+				"store_directory": "./test"
 			}
+		}
 	}
 	```
 
 - ###SQL
-	To use an SQL service as your storage solution you specify the type (e.g. mysql, postgres, etc), and then you need to provide a DSN (data source name) to the database and the table name and column names for the documents to be stored under. The following examples show the default 'db_table' values, so if your database is set up this way you can actually leave them out.
+To use an SQL service as your storage solution you specify the type (e.g. mysql, postgres, etc), and then you need to provide a DSN (data source name) to the database and the table name and column names for the documents to be stored under. The following examples show the default 'db_table' values, so if your database is set up this way you can actually leave them out.
 
 - ###MYSQL Example
 	```JavaScript
@@ -87,14 +87,12 @@ To have leaps serve your files you simply choose an endpoint to serve the static
 
 ```JavaScript
 {
-        "http_server": {
-                "url": {
-                        "static_path": "/",
-                        "socket_path": "/socket",
-                        "address": ":8080"
-                },
-                "www_dir": "./static/example"
-        }
+	"http_server": {
+		"static_path": "/",
+		"socket_path": "/socket",
+		"address": ":8080",
+		"www_dir": "./static/example"
+	}
 }
 ```
 
@@ -114,11 +112,11 @@ To set the level the config option is:
 
 ```JavaScript
 {
-        "curator": {
-                "logger": {
-                        "level": 2
-                }
-        }
+	"curator": {
+		"logger": {
+			"level": 2
+		}
+	}
 }
 ```
 
@@ -132,12 +130,12 @@ Since the unformatted JSON itself isn't particularly readable there is a webpage
 
 ```JavaScript
 {
-        "stats_server": {
-                "static_path": "/",
-                "stats_path": "/leapstats",
-                "address": ":4040",
-                "www_dir": "./static/stats"
-        }
+	"stats_server": {
+		"static_path": "/",
+		"stats_path": "/leapstats",
+		"address": ":4040",
+		"www_dir": "./static/stats"
+	}
 }
 ```
 

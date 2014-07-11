@@ -6,55 +6,53 @@ To get this page started here's the default settings for all configuration field
 
 ```JavaScript
 {
-        "curator": {
-                "storage": {
-                        "type": "memory",
-                        "name": "",
-                        "store_directory": "",
-                        "sql": {
-                                "dsn": "",
-                                "db_table": {
-                                        "table": "leaps_documents",
-                                        "id_column": "ID",
-                                        "title_column": "TITLE",
-                                        "description_column": "DESCRIPTION",
-                                        "type_column": "TYPE",
-                                        "content_column": "CONTENT"
-                                }
-                        }
-                },
-                "binder": {
-                        "flush_period_ms": 500,
-                        "retention_period_s": 60,
-                        "kick_period_ms": 5
-                },
-                "logger": {
-                        "level": 2,
-                        "output_path": ""
-                },
-                "authenticator": {
-                        "type": "none"
-                }
-        },
-        "http_server": {
-                "url": {
-                        "static_path": "/leaps",
-                        "socket_path": "/leaps/socket",
-                        "address": ":8080"
-                },
-                "www_dir": "",
-                "binder": {
-                        "bind_send_timeout_ms": 10
-                }
-        },
-        "stats_server": {
-                "static_path": "/",
-                "stats_path": "/leapstats",
-                "address": ":4040",
-                "www_dir": "",
-                "stat_timeout_ms": 200,
-                "request_timeout_s": 10
-        }
+	"curator": {
+		"storage": {
+			"type": "memory",
+			"name": "",
+			"store_directory": "",
+			"sql": {
+				"dsn": "",
+				"db_table": {
+					"table": "leaps_documents",
+					"id_column": "ID",
+					"title_column": "TITLE",
+					"description_column": "DESCRIPTION",
+					"type_column": "TYPE",
+					"content_column": "CONTENT"
+				}
+			}
+		},
+		"binder": {
+			"flush_period_ms": 500,
+			"retention_period_s": 60,
+			"kick_period_ms": 5
+		},
+		"logger": {
+			"level": 2,
+			"output_path": ""
+		},
+		"authenticator": {
+			"type": "none"
+		}
+	},
+	"http_server": {
+		"static_path": "/leaps",
+		"socket_path": "/leaps/socket",
+		"address": ":8080",
+		"www_dir": "",
+		"binder": {
+			"bind_send_timeout_ms": 10
+		}
+	},
+	"stats_server": {
+		"static_path": "/",
+		"stats_path": "/leapstats",
+		"address": ":4040",
+		"www_dir": "",
+		"stat_timeout_ms": 200,
+		"request_timeout_s": 10
+	}
 }
 ```
 
@@ -100,25 +98,61 @@ curator.storage.sql.db_table.type_column
 curator.storage.sql.db_table.content_column
 ```
 These are the table and column names that leaps should use when storing and reading documents.
-
-//TODO: More config entries
+```
+curator.binder
+```
+Some config options for setting internal behaviour of a leaps binder, which is a broker for clients connected to a single document.
+```
+curator.binder.flush_period_ms
+```
+The period of time, in milliseconds, at which to 'flush' a document while it is being live edited. A flush consists of loading the document in memory, applying all unapplied transforms, and storing the document.
+```
+curator.binder.retention_period_s
+```
+The period of time, in seconds, for which old and applied transforms should be retained by the model. The higher this value the more transforms will be held in memory.
+```
+curator.binder.kick_period_ms
+```
+The period of time, in milliseconds for which a model should be willing to wait for a client to accept a message. Keep this low to avoid locking up the model.
+```
+curator.logger
+```
+The configuration options for the leaps logging system.
+```
+curator.logger.level
+```
+The maximum priority level of which log events should be emitted. Values can be as follows:
+```
+0 - Only log errors
+1 - Log warnings and errors
+2 - Log general information, warnings and errors
+3 - Log every event, even minor ones
+```
+```
+curator.logger.output_path
+```
+Currently not implemented.
+```
+curator.authenticator
+```
+Configuration options for an authentication system within leaps, for validating that a user is able to access, or create, a document.
+```
+curator.authenticator.type
+```
+The type of the authentication system. This is yet to be implemented.
 
 ###http_server
 The 'http_server' section contains configuration for the HTTP endpoints allowing clients to connect to the inner workings of leaps.
 ```
-http_server.url
-```
-Settings for the HTTP endpoints to listen to.
-```
-http_server.url.static_path
+http_server.static_path
 ```
 The url endpoint to serve static files at.
 ```
-http_server.url.socket_path
+http_server.socket_path
 ```
 The url endpoint to serve websockets at.
 ```
-http_server.url.address
+http_server.address
 ```
 The address to bind the service to.
 ```
