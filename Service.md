@@ -12,15 +12,13 @@ For more information on how leaps works and how to use it read on.
 
 Leaps is designed to both be capable of elegantly dropping into your existing platform, or to simply become a standalone platform of its own. Let's start by taking a simple look at what leaps does:
 
-STORAGE <--> LEAPS(-DOCUMENTS- <----> TRANSFORM MODEL <----> -WEB SOCKET CONNECTIONS-) <-->  INTERNET
+![Leaps Chart](http://jeffail.uk/images/leapschart.png "Leaps Chart")
 
-(TODO: Draw a nice diagram)
+The core behaviour of leaps is that it serves clients through websocket connections and on the other end it accesses, edits and updates documents that are held in some sort of storage solution. This diagram shows the various components of leaps that may expect to interact with the outside world, at the top is where it accesses your internal server, the bottom is where it connects to users.
 
-The core behaviour of leaps is that it handles clients through websocket connections and accesses, edits and updates documents that are held in some sort of storage solution. Running leaps without a config file (using default values for everything) will result in all documents being kept in memory.
+A greyed out component is optional, and without configuration will remain pretty much dormant. The document storage component will simply keep documents in memory if it isn't configured otherwise.
 
-This set up will work just fine as long as the clients on your web page connect to the URL of the leaps service (by default it listens at ws://localhost:8080/leaps/socket).
-
-Keeping documents in memory, however, will very quickly consume your resources. It also means documents are lost if the service is restarted, so we obviously want to use a more robust storage solution. Luckily, using any of the currently supported storage solutions can be done with simple configuration changes.
+Keeping documents in memory, however, will very quickly consume your resources. It also means documents are lost if the service is restarted, so we obviously want to use a more robust storage solution if possible. Using any of the currently supported storage solutions can be done with simple configuration changes.
 
 ##Storage
 
