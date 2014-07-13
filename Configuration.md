@@ -68,7 +68,7 @@ Determines how documents should be obtained and retained.
 ```
 curator.storage.type
 ```
-The type of the storage solution, options are currently: memory, file, mysql, sqlite3 and postgres.
+The type of the storage solution, options are currently: memory, file, mysql and postgres.
 ```
 curator.storage.name
 ```
@@ -80,7 +80,7 @@ When using 'file' storage this is the directory to store those files within.
 ```
 curator.storage.sql
 ```
-When using an SQL database (mysql, sqlite3, postgres) this contains the options for that database.
+When using an SQL database (mysql, postgres) this contains the options for that database.
 ```
 curator.storage.sql.dsn
 ```
