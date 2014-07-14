@@ -26,7 +26,8 @@ To get this page started here's the default settings for all configuration field
 		"binder": {
 			"flush_period_ms": 500,
 			"retention_period_s": 60,
-			"kick_period_ms": 5
+			"kick_period_ms": 5,
+			"close_inactivity_period_s": 300
 		},
 		"logger": {
 			"level": 2,
@@ -113,7 +114,13 @@ The period of time, in seconds, for which old and applied transforms should be r
 ```
 curator.binder.kick_period_ms
 ```
-The period of time, in milliseconds for which a model should be willing to wait for a client to accept a message. Keep this low to avoid locking up the model.
+The period of time, in milliseconds, for which a model should be willing to wait for a client to accept a message. Keep this low to avoid locking up the model.
+```
+curator.binder.close_inactivity_period_s
+```
+The period of time, in seconds, for which a document model should remain in memory without an active client attached.
+
+You should note that keeping the document model open without active clients actually has a very low memory footprint, since transforms are only kept in memory for as long as 'retention_period_s', and the document content itself isn't kept in memory at all. Therefore, even though closing document models is safe, it isn't quite as important to have them shutdown as you may originally be inclined to believe.
 ```
 curator.logger
 ```
