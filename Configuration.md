@@ -27,7 +27,11 @@ To get this page started here's the default settings for all configuration field
 			"flush_period_ms": 500,
 			"retention_period_s": 60,
 			"kick_period_ms": 5,
-			"close_inactivity_period_s": 300
+			"close_inactivity_period_s": 300,
+			"transform_model": {
+				"max_document_size": 50000000,
+				"max_transform_length": 50000
+			}
 		},
 		"logger": {
 			"level": 2,
@@ -121,6 +125,18 @@ curator.binder.close_inactivity_period_s
 The period of time, in seconds, for which a document model should remain in memory without an active client attached.
 
 You should note that keeping the document model open without active clients actually has a very low memory footprint, since transforms are only kept in memory for as long as 'retention_period_s', and the document content itself isn't kept in memory at all. Therefore, even though closing document models is safe, it isn't quite as important to have them shutdown as you may originally be inclined to believe.
+```
+curator.binder.transform_model
+```
+More configuration options specifically for the core transform model.
+```
+curator.binder.transform_model.max_document_size
+```
+The maximum size, in bytes, that the document content should consume before further additions are not permitted.
+```
+curator.binder.transform_model.max_transform_length
+```
+The maximum size, in bytes, that a single transform should be permitted to carry. Transforms exceeding this value will be discarded and an error returned to the sending client.
 ```
 curator.logger
 ```
