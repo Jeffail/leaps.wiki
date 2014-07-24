@@ -121,6 +121,18 @@ Arguments:
 
 - transform[] transforms, an array of transform objects (outlined below)
 
+###user
+
+```JavaScript
+leaps_client.on("user", function(user_update) {
+```
+
+The user event is used to distribute updates coming from other users currently connected to your document. These updates reveal the user id (the token used to authenticate with the server, or otherwise a random GUID) and some potential snippets of info such as a cursor position or a text message.
+
+Arguments:
+
+- user_object user_update, a user_object containing updates about a specific user (outlined below)
+
 ###error
 
 ```JavaScript
@@ -144,6 +156,7 @@ This is currently unimplemented, users connecting to a leaps service will have a
 A document is an object of the following format:
 ```JavaScript
 {
+	id: "4h5g4jh6ghj3456ghg45hjg6",    // string, unique ID for this document
 	title: "Example",                  // string
 	description: "This is an example", // string
 	type: "text",                      // string, 'text' is currently the only supported type
@@ -160,5 +173,17 @@ A transform is an object describing a specific change of a document. The object 
 	num_delete: 5,         // int, number of characters to delete
 	insert: "hello world", // string, text to insert
 	version: 2             // int, the version number of this change
+}
+```
+
+###user_object
+
+A user object always contains a 'user_id' field and the boolean field 'active', all other fields are optional and should be validated as existing before using.
+```JavaScript
+{
+	user_id: "3h45k3j4hk45h6jk54h6", // string, the id of this user
+	active: true,                    // bool, a flag indicating whether this user is currently connected
+	position: 5,                     // int, the latest cursor position of this user
+	message: "hello world"           // string, a message sent to other users of the document (including you)
 }
 ```
