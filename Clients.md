@@ -131,7 +131,7 @@ The user event is used to distribute updates coming from other users currently c
 
 Arguments:
 
-- user_object user_update, a user_object containing updates about a specific user (outlined below)
+- user\_object user\_update, a user\_object containing updates about a specific user (outlined below)
 
 ###error
 
@@ -157,10 +157,7 @@ A document is an object of the following format:
 ```JavaScript
 {
 	id: "4h5g4jh6ghj3456ghg45hjg6",    // string, unique ID for this document
-	title: "Example",                  // string
-	description: "This is an example", // string
-	type: "text",                      // string, 'text' is currently the only supported type
-	content: "hello world"             // object, type depends on value of document 'type'
+	content: "hello world"             // string, the current content of the document
 }
 ```
 
@@ -184,6 +181,6 @@ A user object always contains a 'user_id' field and the boolean field 'active', 
 	user_id: "3h45k3j4hk45h6jk54h6", // string, the id of this user
 	active: true,                    // bool, a flag indicating whether this user is currently connected
 	position: 5,                     // int, the latest cursor position of this user
-	message: "hello world"           // string, a message sent to other users of the document (including you)
+	message: "hello world"           // string, a message sent to other users of the document
 }
 ```

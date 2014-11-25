@@ -12,7 +12,7 @@ For more information on how leaps works and how to use it read on.
 
 Leaps is designed to both be capable of elegantly dropping into your existing platform, or to simply become a standalone platform of its own. Let's start by taking a simple look at what leaps does:
 
-![Leaps Chart](http://jeffail.uk/images/leapschart.png "Leaps Chart")
+![Leaps Chart](http://jeffs.eu/images/leapschart.png "Leaps Chart")
 
 The core behaviour of leaps is that it serves clients through websocket connections and on the other end it accesses, edits and updates documents that are held in some sort of storage solution. This diagram shows the various components of leaps that may expect to interact with the outside world, at the top is where it accesses your internal server, the bottom is where it connects to users.
 
@@ -51,9 +51,6 @@ To use an SQL service as your storage solution you specify the type (e.g. mysql,
 					"db_table": {
 						"table": "leaps_documents",
 						"id_column": "ID",
-						"title_column": "TITLE",
-						"description_column": "DESCRIPTION",
-						"type_column": "TYPE",
 						"content_column": "CONTENT"
 					}
 				}
@@ -98,27 +95,26 @@ In this example we serve all of our static files at '/', and look for these file
 
 ##Logging
 
-Leaps currently only sends log events to stdout. Leaps supports four log levels:
-```
-0 - Only log errors
-1 - Log warnings and errors
-2 - Log general information, warnings and errors
-3 - Log every event, even minor ones
-```
+Leaps currently only sends log events to stdout. Leaps supports seven log levels:
+- **FATAL**
+- **ERROR**
+- **WARN**
+- **INFO**
+- **DEBUG**
+- **TRACE**
+- **ALL**
 
 To set the level the config option is:
 
 ```JavaScript
 {
-	"curator": {
-		"logger": {
-			"level": 2
-		}
+	"logger": {
+		"level": "INFO"
 	}
 }
 ```
 
-Here we set it to level 2 (info), which is also the default value.
+Here we set it to INFO, which is also the default value.
 
 ##Statistics Page
 
@@ -130,11 +126,11 @@ Since the unformatted JSON itself isn't particularly readable there is a webpage
 {
 	"stats_server": {
 		"static_path": "/",
-		"stats_path": "/leapstats",
+		"stats_path": "/stats",
 		"address": ":4040",
 		"www_dir": "./static/stats"
 	}
 }
 ```
 
-This config uses the provided stats page at ./static/stats, to use this page you should set 'stats_path' to '/leapstats'. With this configuration you can view the stats page at http://localhost:4040.
+This config uses the provided stats page at ./static/stats. With this configuration you can view the stats page at http://localhost:4040.
