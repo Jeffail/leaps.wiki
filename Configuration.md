@@ -193,7 +193,7 @@ Configuration options for an authentication system within leaps, for validating 
 ```
 curator.authenticator.type
 ```
-The type of the authentication system, currently supports either **none** or **redis**. For more information about these options refer to the authentication page.
+The type of the authentication system, currently supports either **none** or **redis**. For more information about these options refer to the Service page.
 
 ```
 curator.authenticator.allow_creation

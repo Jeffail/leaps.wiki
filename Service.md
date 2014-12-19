@@ -24,55 +24,43 @@ Keeping documents in memory, however, will very quickly consume your resources. 
 
 Here is a list of all currently supported storage options and how to configure them.
 
-- ###Files
+###Files
 Leaps will happily store documents in basic files. To configure this you specify 'file' as the type and simply give a directory path to place the documents in like so:
-	```JavaScript
-	{
-		"curator": {
-			"storage": {
-				"type": "file",
-				"store_directory": "./test"
-			}
-		}
-	}
-	```
 
-- ###SQL
+```YAML
+curator:
+  storage:
+    type: file
+    store_directory: ./test
+```
+
+###SQL
 To use an SQL service as your storage solution you specify the type (e.g. mysql, postgres, etc), and then you need to provide a DSN (data source name) to the database and the table name and column names for the documents to be stored under. The following examples show the default 'db_table' values, so if your database is set up this way you can actually leave them out.
 
-- ###MYSQL Example
-	```JavaScript
-	{
-		"curator": {
-			"storage": {
-				"type": "mysql",
-				"sql": {
-					"dsn": "leapsuser:leapspass@tcp(localhost:3306)/leaps",
-					"db_table": {
-						"table": "leaps_documents",
-						"id_column": "ID",
-						"content_column": "CONTENT"
-					}
-				}
-			}
-		}
-	}
-	```
+###MYSQL Example
 
-- ###PostgreSQL Example
-	Using default db_table values
-	```JavaScript
-	{
-		"curator": {
-			"storage": {
-				"type": "postgres",
-				"sql": {
-					"dsn": "postgres://leapsuser:leapspass@localhost:5432/leaps?sslmode=disable",
-				}
-			}
-		}
-	}
-	```
+```YAML
+curator
+  storage:
+    type: mysql
+    sql:
+      dsn: leapsuser:leapspass@tcp(localhost:3306)/leaps
+      db_table:
+        table: leaps_documents
+        id_column: ID
+        content_column: CONTENT
+```
+
+###PostgreSQL Example
+Using default db_table values
+
+```YAML
+curator:
+  storage:
+    type: postgres
+    sql:
+      dsn: postgres://leapsuser:leapspass@localhost:5432/leaps?sslmode=disable
+```
 
 ##Serving Static Files
 
@@ -80,18 +68,43 @@ Leaps will assume that your static web files are being served elsewhere (this is
 
 To have leaps serve your files you simply choose an endpoint to serve the static files from and the directory to search within, here's an example:
 
-```JavaScript
-{
-	"http_server": {
-		"static_path": "/",
-		"socket_path": "/socket",
-		"address": ":8080",
-		"www_dir": "./static/example"
-	}
-}
+```YAML
+http_server:
+  static_path: /
+  socket_path: /socket
+  address: :8080
+  www_dir: ./static/example
 ```
 
 In this example we serve all of our static files at '/', and look for these files within './static/example', whilst still serving our websocket connections at '/socket'.
+
+##Authentication
+
+Leaps has the capability to enforce authentication of document joining and creation through one time use session keys. To use this you simply configure how these session keys should be accessed by leaps, create those keys with your auth service once a user is validated, and in the client code you submit the session key along with your document join request.
+
+There is currently only one configurable solution for sharing session keys with leaps, but new options can be easily and quickly added so please make a request if this interests you.
+
+###Redis Authentication
+
+Your authentication service can share session keys through Redis, to do this you store a new key/value pair where the value is the ID of the target document the client wishes to access. When a client then connects to leaps it provides the key as well as the document ID, and leaps validates this key before deleting it.
+
+Your configuration for leaps should direct towards the Redis service, here's an example config:
+
+```YAML
+authenticator:
+  type: redis
+  allow_creation: false
+  redis_config:
+    url: 127.0.0.1:6379
+```
+
+Here we specify the "redis" type of authenticator, and we specify that the document creation should never be permitted since this is managed by another service. The redis_config section simply requires a URL to the service.
+
+On the client side we use a session key as part of our join_document call:
+
+```JavaScript
+leaps_client.join_document(document_id, session_key);
+```
 
 ##Logging
 
@@ -106,12 +119,9 @@ Leaps currently only sends log events to stdout. Leaps supports seven log levels
 
 To set the level the config option is:
 
-```JavaScript
-{
-	"logger": {
-		"level": "INFO"
-	}
-}
+```YAML
+logger:
+  level: INFO
 ```
 
 Here we set it to INFO, which is also the default value.
@@ -122,15 +132,12 @@ Sometimes log events aren't enough to easily observe the performance and behavio
 
 Since the unformatted JSON itself isn't particularly readable there is a webpage written for you that presents and continuously polls for updated stats. These static web files can be found in ./static/stats, and to get leaps to host these files there is another config entry for the static file endpoint and its target directory. Here's an example:
 
-```JavaScript
-{
-	"stats_server": {
-		"static_path": "/",
-		"stats_path": "/stats",
-		"address": ":4040",
-		"www_dir": "./static/stats"
-	}
-}
+```YAML
+stats_server:
+  static_path: /
+  stats_path: /stats
+  address: :4040
+  www_dir: ./static/stats
 ```
 
 This config uses the provided stats page at ./static/stats. With this configuration you can view the stats page at http://localhost:4040.
