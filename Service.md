@@ -12,7 +12,7 @@ For more information on how leaps works and how to use it read on.
 
 Leaps is designed to both be capable of elegantly dropping into your existing platform, or to simply become a standalone platform of its own. Let's start by taking a simple look at what leaps does:
 
-![Leaps Chart](http://jeffs.eu/images/leapschart.png "Leaps Chart")
+[[images/leapschart.png]]
 
 The core behaviour of leaps is that it serves clients through websocket connections and on the other end it accesses, edits and updates documents that are held in some sort of storage solution. This diagram shows the various components of leaps that may expect to interact with the outside world, at the top is where it accesses your internal server, the bottom is where it connects to users.
 
