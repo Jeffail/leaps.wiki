@@ -7,7 +7,7 @@ For a brief run down of what Leaps is and how it works then stay on this page. F
 - [[Web browser clients|Clients]]
 - [[Leaps service|Service]]
 - [[Configuration file|Configuration]]
-- [[Example set up|Example]]
+- [[Example deployments|Examples]]
 
 ##What is leaps?
 

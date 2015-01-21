@@ -20,11 +20,11 @@ window.onload = function() {
 }
 ```
 
-The URL to use for connecting to a leaps service will depend on your service configuration. Once a document is joined by the leaps client it will begin synchronizing with the server, and therefore any other users connected to the same document. This of course means nothing if you aren't presenting the document in the web page somehow.
+The path to use for connecting to a leaps service will depend on your service configuration. Once a document is joined by the leaps client it will begin synchronizing with the server, and therefore any other users connected to the same document. This of course means nothing if you aren't presenting the document in the web page somehow.
 
 ##Editors
 
-Leaps itself isn't a text editor solution, it is a service that runs in the background to keep an existing editor solution synchronized with other users. Therefore, to present a leaps document in your web page you need to choose an editor out of these options:
+Leaps itself isn't a text editor solution, it is a service that runs in the background to keep an existing editor solution synchronized with other users. Therefore, to present a leaps document in your web page you need to choose an editor. Currently, you have these options:
 
 - [Ace Editor](http://ace.c9.io/)
 - [CodeMirror](http://codemirror.net/)
@@ -39,6 +39,8 @@ var ace_editor = ace.edit("editor");
 
 var leaps_client = new leap_client();
 leaps_client.bind_ace_editor(ace_editor);
+
+// Connect leaps and join document, etc
 ```
 
 ###CodeMirror
@@ -48,6 +50,8 @@ var codemirror_editor = CodeMirror.fromTextArea(document.getElementById("editor"
 
 var leaps_client = new leap_client();
 leaps_client.bind_codemirror(codemirror_editor);
+
+// Connect leaps and join document, etc
 ```
 
 ###Textarea
@@ -55,9 +59,11 @@ leaps_client.bind_codemirror(codemirror_editor);
 ```JavaScript
 var leaps_client = new leap_client();
 leaps_client.bind_textarea(document.getElementById("leaps-textarea"));
+
+// Connect leaps and join document, etc
 ```
 
-That's it. You're potentially done. This should be enough to have a working browser based leaps editor. Of course there's error handling and events that you should also be aware of.
+That's it, this should be enough to have a working browser based leaps editor. However, it's good practice to handle any errors and/or disconnects yourself.
 
 ##Handling Errors and Disconnections
 
@@ -75,11 +81,11 @@ leaps_client.on("disconnect", function() {
 });
 ```
 
-When leaps emits an error it will also disconnect, depending on the error severity this may not result in the disconnect event being emitted. If a disconnect is unexpected or an error occurs you need to construct a new instance of leap_client in order to reconnect to the document.
+When leaps emits an error it will also disconnect, depending on the error severity this may not result in the disconnect event being emitted. If a disconnect is unexpected, or an error occurs, then you need to construct a new instance of leap_client in order to reconnect to the document.
 
 ##Other Events
 
-This is a full list of leaps client events:
+The leaps client emits a variety of events that can also be used to further improve your interface, here is a full list.
 
 ###connect
 
@@ -87,7 +93,7 @@ This is a full list of leaps client events:
 leaps_client.on("connect", function() {
 ```
 
-The leaps client is connected to the target server.
+Occurs when the leaps client is connected to the target server.
 
 ###disconnect
 
@@ -95,7 +101,7 @@ The leaps client is connected to the target server.
 leaps_client.on("disconnect", function() {
 ```
 
-The leaps client is no longer connected to the target server.
+Occurs when the leaps client is no longer connected to the target server.
 
 ###document
 
@@ -103,7 +109,7 @@ The leaps client is no longer connected to the target server.
 leaps_client.on("document", function(doc) {
 ```
 
-A full document has been received from the leaps server, this is used to populate the editor but is done automatically when the leaps client is bound.
+A full document has been received from the leaps server, this is normally used to initially populate the editor but is done automatically for you when the leaps client is bound to an editor.
 
 Arguments:
 
@@ -115,7 +121,7 @@ Arguments:
 leaps_client.on("transforms", function(transforms) {
 ```
 
-Some transforms have been received from the server and should be applied to the editor, this is done automatically when the leaps client is bound.
+Some transforms have been received from the server and should be applied to the editor, this is done automatically when the leaps client is bound to an editor.
 
 Arguments:
 
@@ -127,7 +133,7 @@ Arguments:
 leaps_client.on("user", function(user_update) {
 ```
 
-The user event is used to distribute updates coming from other users currently connected to your document. These updates reveal the user id (the token used to authenticate with the server, or otherwise a random GUID) and some potential snippets of info such as a cursor position or a text message.
+The user event is used to distribute metadata updates coming from other users currently connected to your document. These updates reveal the user id (the token used to authenticate with the server, or otherwise a random GUID) and some potential snippets of info such as a cursor position or a text message.
 
 Arguments:
 
@@ -147,7 +153,34 @@ Arguments:
 
 ##User Authentication
 
-This is currently unimplemented, users connecting to a leaps service will have access to any and all documents.
+There are multiple solutions for adding user authorization when connecting to documents through leaps. When an authentication method is being used you must provide a user token when joining or creating documents. This is given as a second arguement to the join_document and create_document methods like so:
+
+```JavaScript
+leaps_client.on("connect", function() {
+	leaps_client.join_document("test_document", user_token);
+});
+```
+
+The origin of user_token will vary depending on the solution you have, but generally this will come from another service you have that checks document access to a user and generates a one use access token.
+
+##Sending meta data
+
+It's possible to send metadata from one user to all other users connected to a document through leaps. Messages that are dispatched will be received by all other users through the `user` event. To do this you call `leaps_client.send_message` with a string argument. You can use `JSON.stringify` to send objects, but make sure that you remember to parse the output.
+
+```JavaScript
+leaps_client.on("user", function(user_update) {
+	if ( 'string' === typeof user_update.message ) {
+		var metadata = JSON.parse(user_update.message);
+		console.log("Username: " + metadata.username + ", Message: " + metadata.text);
+	}
+});
+
+// Dispatched to all other users
+leaps_client.send_message(JSON.stringify({
+	username: "edgyteenager",
+	text: "Life is so pointless..."
+});
+```
 
 ##Types
 

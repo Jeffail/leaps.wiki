@@ -98,13 +98,15 @@ authenticator:
     url: 127.0.0.1:6379
 ```
 
-Here we specify the "redis" type of authenticator, and we specify that the document creation should never be permitted since this is managed by another service. The redis_config section simply requires a URL to the service.
+Here we have specified that we wish to use the "redis" type of authenticator, and that the document creation should never be permitted since this is managed by another service. The redis_config section simply requires a URL to the service.
 
-On the client side we use a session key as part of our join_document call:
+On the client side we need to obtain the auth key and then provide it as part of our join_document call:
 
 ```JavaScript
 leaps_client.join_document(document_id, session_key);
 ```
+
+And leaps will handle the rest.
 
 ##Logging
 
