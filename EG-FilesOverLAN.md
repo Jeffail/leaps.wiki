@@ -13,7 +13,9 @@ cd leaps
 
 Here we have downloaded the linux 64-bit binary, change the url to suit your architecture of choice (find them at [github releases](https://github.com/Jeffail/leaps/releases)).
 
-We are going to install leaps, this copies the binary into `/usr/sbin/leaps` and some config and static web files into `/etc/leaps`:
+We are going to install leaps, this copies the binary into `/usr/sbin/leaps` and some config and static web files into `/etc/leaps`.
+
+**NOTE**: Leaps can be installed with the `--daemon` option which launches it at boot up, we do **not** want this, so if you have previously installed leaps then uninstall it before proceeding.
 
 ```bash
 sudo ./install.sh
@@ -51,7 +53,7 @@ http_server:
   www_dir: /etc/leaps/www/share_dir
 ```
 
-The values of note are `curator.storage.store_directory` and `authenticator.file_config.share_path`, these should both point to our desired share path. Currently they both point to the current directory, so by running `leaps` we will be sharing the directory we currently reside. You can change these values into any directory or file path, just make sure they point to the same place.
+The values of note are `curator.storage.store_directory` and `authenticator.file_config.share_path`, these should both point to our desired share path. Currently they both point to the current directory, so by running `leaps` we will be sharing the directory which we currently reside. You can change these values into any directory or file path, relative or absolute, just make sure they point to the same place.
 
 Another configuration value of interest is `http_server.address`, this is the HTTP address that leaps should bind to. Currently it binds to port 8001, you might want to change this.
 

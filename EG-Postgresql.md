@@ -132,36 +132,36 @@ If it worked then you should be able to open the page in multiple browser tabs a
 
 ##Step five, run as a daemon
 
-To have leaps start at server launch you can install the init.d scripts with `sudo ./install.sh --daemon`, this also copies the leaps binary into `/usr/sbin/leaps`, and copies a default config file into `/etc/leaps/config.yaml`.
+Leaps comes with an init.d script that runs leaps when the server boots up. You can install the script with `sudo ./install.sh --daemon`, this also copies the leaps binary into `/usr/sbin/leaps`, and copies a default config file into `/etc/leaps/config.yaml`.
 
-Since we already have our own configuration lets overrite the installed config:
+Since we already have our own configuration lets overwrite the installed config with
 
 ```bash
 sudo cp ./config.yaml /etc/leaps/config.yaml
 ```
 
-And lets also copy our web client over:
+and also copy our web client over
 
 ```bash
 sudo mv ./www /etc/leaps/www/psql_client
 ```
 
-But with these files moved we need to edit our configuration:
+With these files moved we now need to edit our configuration
 
 ```bash
 sudo vim /etc/leaps/config.yaml
 ```
 
-And change the last line:
+and change the following last line
 
 ```yaml
 	www_dir: ./www
 ```
 
-Into:
+to point to the new client directory
 
 ```yaml
 	www_dir: /etc/leaps/www/psql_client
 ```
 
-That's it, make sure you're not running leaps currently, and then do `sudo service leaps start`, logging should appear in `/var/log/leaps.log`.
+That's it, make sure you are no longer running leaps and then do `sudo service leaps start`, logging should appear in `/var/log/leaps.log`.
