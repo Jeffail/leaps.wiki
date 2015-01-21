@@ -6,7 +6,7 @@ Leaps works with many document storage solutions, postgreSQL is more suited for 
 ##Step one, download and extract
 
 ```bash
-wget https://github.com/Jeffail/leaps/releases/download/v0.1.1/leaps-linux_amd64-v0.1.1.tar.gz -O leaps.tar.gz
+wget https://github.com/Jeffail/leaps/releases/download/v0.1.2/leaps-linux_amd64-v0.1.2.tar.gz -O leaps.tar.gz
 tar -xvf ./leaps.tar.gz
 cd leaps
 ```
