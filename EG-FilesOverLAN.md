@@ -67,7 +67,7 @@ Finally, the value `http_server.www_dir` points to a path containing our web cli
 
 That's it, you should now be ready to run leaps for sharing files. Navigate to your source code and run leaps:
 
-```bash
+```
 $ cd ~/src/code/cool_project_to_share
 $ leaps
 Config file not specified, reading from /etc/leaps/config.yaml

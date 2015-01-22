@@ -1,4 +1,5 @@
-#Leaps
+Leaps
+=====
 
 This is the wiki for Leaps, the documentation is obviously a work in progress but should roughly follow reality as it changes.
 

@@ -1,4 +1,5 @@
-#Leaps Configuration
+Leaps Configuration
+===================
 
 In leaps everything is set in a single configuration file in either JSON or YAML format. For a quick look at some examples check out the ./config directory in the release packages, or to generate a new file with all default values you can run leaps with the --print-yaml or --print-json flags.
 
@@ -129,7 +130,7 @@ curator.storage.store_directory
 ```
 When using **file** storage this is the directory to store those files within.
 
-#####curator.storage.sql
+####curator.storage.sql
 When using an SQL database **mysql** or **postgres** this contains the options for that database.
 
 ```
@@ -174,9 +175,6 @@ The period of time, in seconds, for which a document model should remain in memo
 
 You should note that keeping the document model open without active clients actually has a very low memory footprint, since transforms are only kept in memory for as long as **retention_period_s**, and the document content itself isn't kept in memory at all. Therefore, even though closing document models is safe, it isn't quite as important to have them shutdown as you may originally be inclined to believe.
 
-#####curator.binder.transform_model
-More configuration options specifically for the core transform model.
-
 ```
 curator.binder.transform_model.max_document_size
 ```
@@ -200,13 +198,10 @@ curator.authenticator.allow_creation
 ```
 Set whether clients should be able to create documents as well as edit them. Chances are if you have a robust system it will be another service that is in charge of document creation.
 
-#####curator.authenticator.redis_config
-Configuration options specifically for a **redis** type of authenticator.
-
 ```
 curator.authenticator.redis_config.url
 ```
-The address of a redis service to use.
+The address of a redis service to use, only used if `type` set to `redis`.
 
 ###http_server
 The 'http_server' section contains configuration for the HTTP endpoints allowing clients to connect to the inner workings of leaps.

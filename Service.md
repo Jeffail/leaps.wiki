@@ -1,4 +1,5 @@
-#Leaps Service
+Leaps Service
+=============
 
 The core functionality of leaps is implemented as a stand alone web service written in Golang. It currently runs on Windows (32/64bit), Linux (32/64bit, ARM) and OSX (64bit). There is no need to install any prerequisites to get started with leaps, there's nothing stopping you from simply downloading the binary and running it.
 

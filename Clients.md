@@ -1,4 +1,5 @@
-#Leaps Clients
+Leaps Clients
+=============
 
 Leaps aims to be extremely simple for the most basic use case, and incrementally more complex to suit your needs. This page outlines the client side of leaps, starting from the most basic example and gradually adding complexity around areas such as authentication, session and user handling.
 
