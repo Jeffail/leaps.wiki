@@ -6,7 +6,7 @@ Leaps has built in capabilities to share your local file system, this can be use
 ##Step one, download and extract
 
 ```bash
-wget https://github.com/Jeffail/leaps/releases/download/v0.1.2/leaps-linux_amd64-v0.1.2.tar.gz -O leaps.tar.gz
+wget https://github.com/Jeffail/leaps/releases/download/v0.1.3/leaps-linux_amd64.tar.gz -O leaps.tar.gz
 tar -xvf ./leaps.tar.gz
 cd leaps
 ```
@@ -23,7 +23,7 @@ sudo ./install.sh
 
 ##Step two, configure leaps
 
-After installing we ended up with a default config file in `/etc/leaps/config.yaml`, we need to replace this with a configuration for local file system access. Leaps comes with a premade config file for our purposes in `./config/leaps_share.yaml`, so lets copy it:
+After installing we ended up with a default config file in `/etc/leaps/config.yaml`, we need to replace this with a configuration for local file system access. Leaps comes with a premade file for our purposes in `./config/leaps_share.yaml`, so lets copy it:
 
 ```bash
 cp ./config/leaps_share.yaml /etc/leaps/config.yaml
@@ -53,11 +53,11 @@ http_server:
   www_dir: /etc/leaps/www/share_dir
 ```
 
-The values of note are `curator.storage.store_directory` and `authenticator.file_config.share_path`, these should both point to our desired share path. Currently they both point to the current directory, so by running `leaps` we will be sharing the directory which we currently reside. You can change these values into any directory or file path, relative or absolute, just make sure they point to the same place.
+The values `curator.storage.store_directory` and `authenticator.file_config.share_path` should both point to our desired share path. Right now it's set to share whichever directory leaps is run in. You can change these values into any directory or file path, relative or absolute.
 
-Another configuration value of interest is `http_server.address`, this is the HTTP address that leaps should bind to. Currently it binds to port 8001, you might want to change this.
+The HTTP address to bind to is set with `http_server.address`. Currently we bind to port 8001, you might want to change this.
 
-Finally, the value `http_server.www_dir` points to a path containing our web client static files. Leaps comes packed with a fully functional interface for editing local files in the ACE web editor, it uses a CDN to obtain the ACE js files, if you wish to download a local copy of these files you can do the following:
+Finally, the value `http_server.www_dir` points to a path containing our web client static files. Leaps comes packed with a fully functional interface for editing local files in the ACE web editor, it uses a CDN to obtain the ACE js files. If you wish to download a local copy of these files you can do the following:
 
 ```bash
 ( cd /etc/leaps/www/share_dir && ./dl_ace.sh )
