@@ -26,7 +26,8 @@ Keeping documents in memory, however, will very quickly consume your resources. 
 Here is a list of all currently supported storage options and how to configure them.
 
 ###Files
-Leaps will happily store documents in basic files. To configure this you specify 'file' as the type and simply give a directory path to place the documents in like so:
+
+Leaps will happily share from your local filesystem. To configure this you specify 'file' as the type and simply give a directory path to the target directory:
 
 ```YAML
 curator:
@@ -35,7 +36,10 @@ curator:
     store_directory: ./test
 ```
 
+A user may connect and edit any files within the chosen directory by connecting to the relative file path. If you only wish to share a since file then the `store_directory` may instead point to that file.
+
 ###SQL
+
 To use an SQL service as your storage solution you specify the type (e.g. mysql, postgres, etc), and then you need to provide a DSN (data source name) to the database and the table name and column names for the documents to be stored under. The following examples show the default 'db_table' values, so if your database is set up this way you can actually leave them out.
 
 ###MYSQL Example
@@ -53,6 +57,7 @@ curator
 ```
 
 ###PostgreSQL Example
+
 Using default db_table values
 
 ```YAML

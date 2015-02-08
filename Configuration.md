@@ -47,6 +47,13 @@ http_server:
   www_dir: ""
   binder:
     bind_send_timeout_ms: 10
+  ssl:
+    enabled: false
+    certificate_path: ""
+    private_key_path: ""
+  basic_auth:
+    enabled: false
+    htpasswd_path: ""
 stats_server:
   static_path: /
   stats_path: /stats
@@ -230,6 +237,41 @@ The directory to search for static files.
 http_server.binder.bind_send_timeout_ms
 ```
 A timeout for internal queries in milliseconds.
+
+###http_server.ssl
+A section determining whether SSL should be used for web requests, this covers both websockets and static file serving.
+
+**NOTE**: This is considered a niche feature since it is assumed that leaps would normally reside behind a reverse proxy that mandates auth and encryption as required. If these options do not support your use case then please get in touch.
+
+```
+enabled
+```
+Whether to enable SSL, if set true then you must provide valid paths for the next two fields. When SSL is enabled it is enforced, and requests not over SSL are rejected.
+
+```
+certificate_path
+```
+The path of your certificate file.
+
+```
+private_key_path
+```
+The path of your private key.
+
+###http_server.basic_auth
+A section determining whether basic auth should be mandated for both websocket and static file requests.
+
+**NOTE**: This is considered a niche feature since it is assumed that leaps would normally reside behind a reverse proxy that mandates auth and encryption as required. If these options do not support your use case then please get in touch.
+
+```
+enabled
+```
+Set to true to enforce that all connecting clients are authenticated. This is basic auth, with passwords transfered as plain text, therefore it is recommended that you combine this option with SSL.
+
+```
+htpasswd_path
+```
+The path to a htpasswd file containing the user credentials of all clients of your leaps service. Currently only SHA1 hashes are supported.
 
 ###stats_server
 The 'stats_server' section contains configuration for the statistics counting, and exposing through HTTP, of leaps.
