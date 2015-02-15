@@ -6,7 +6,7 @@ Leaps has built in capabilities to share your local file system, this can be use
 ##Step one, download and extract
 
 ```bash
-wget https://github.com/Jeffail/leaps/releases/download/v0.1.3/leaps-linux_amd64.tar.gz -O leaps.tar.gz
+wget https://github.com/Jeffail/leaps/releases/download/v0.2.1/leaps-linux_amd64.tar.gz -O leaps.tar.gz
 tar -xvf ./leaps.tar.gz
 cd leaps
 ```
