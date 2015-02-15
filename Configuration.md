@@ -6,7 +6,7 @@ In leaps everything is set in a single configuration file in either JSON or YAML
 To get this page started here's the default settings for all configuration fields in YAML format:
 
 ```YAML
-num_processes: 1
+num_processes: 8
 logger:
   prefix: '[service]'
   log_level: INFO
@@ -16,17 +16,30 @@ stats:
   prefix: service
   retain_internal: true
   statsd_address: ""
+storage:
+  type: memory
+  name: ""
+  store_directory: ""
+  sql:
+    dsn: ""
+    db_table:
+      table: leaps_documents
+      id_column: ID
+      content_column: CONTENT
+authenticator:
+  type: none
+  allow_creation: true
+  redis_config:
+    url: :6379
+    password: ""
+    pool_idle_s: 240
+    pool_max_idle: 3
+  file_config:
+    share_path: ""
+    path: ""
+    show_hidden: false
+    refresh_period_s: 10
 curator:
-  storage:
-    type: memory
-    name: ""
-    store_directory: ""
-    sql:
-      dsn: ""
-      db_table:
-        table: leaps_documents
-        id_column: ID
-        content_column: CONTENT
   binder:
     flush_period_ms: 500
     retention_period_s: 60
@@ -35,11 +48,6 @@ curator:
     transform_model:
       max_document_size: 50000000
       max_transform_length: 50000
-  authenticator:
-    type: none
-    allow_creation: true
-    redis_config:
-      url: :6379
 http_server:
   static_path: /leaps
   socket_path: /leaps/socket
@@ -116,46 +124,64 @@ stats.statsd_address
 ```
 Currently not implemented
 
-###curator
-The configuration for all core components of leaps
-
-####curator.storage
+####storage
 Determines how documents should be obtained and retained.
 
 ```
-curator.storage.type
+storage.type
 ```
 The type of the storage solution, options are currently: **memory**, **file**, **mysql** and **postgres**.
 
 ```
-curator.storage.name
+storage.name
 ```
 Currently unused.
 
 ```
-curator.storage.store_directory
+storage.store_directory
 ```
 When using **file** storage this is the directory to store those files within.
 
-####curator.storage.sql
+####storage.sql
 When using an SQL database **mysql** or **postgres** this contains the options for that database.
 
 ```
-curator.storage.sql.dsn
+storage.sql.dsn
 ```
 The DSN (data source name) of the SQL source.
 
 ```
-curator.storage.sql.db_table
+storage.sql.db_table
 ```
 The table and layout to use with the SQL database.
 
 ```
-curator.storage.sql.db_table.table
-curator.storage.sql.db_table.id_column
-curator.storage.sql.db_table.content_column
+storage.sql.db_table.table
+storage.sql.db_table.id_column
+storage.sql.db_table.content_column
 ```
 These are the table and column names that leaps should use when storing and reading documents.
+
+####authenticator
+Configuration options for an authentication system within leaps, for validating that a user is able to access or create a document.
+
+```
+authenticator.type
+```
+The type of the authentication system, currently supports either **none** or **redis**. For more information about these options refer to the Service page.
+
+```
+authenticator.allow_creation
+```
+Set whether clients should be able to create documents as well as edit them. Chances are if you have a robust system it will be another service that is in charge of document creation.
+
+```
+authenticator.redis_config.url
+```
+The address of a redis service to use, only used if `type` set to `redis`.
+
+###curator
+The configuration for the core components of leaps
 
 ####curator.binder
 Some config options for setting internal behaviour of a leaps binder, which is a broker for clients connected to a single document.
@@ -192,24 +218,6 @@ curator.binder.transform_model.max_transform_length
 ```
 The maximum size, in bytes, that a single transform should be permitted to carry. Transforms exceeding this value will be discarded and an error returned to the sending client.
 
-####curator.authenticator
-Configuration options for an authentication system within leaps, for validating that a user is able to access or create a document.
-
-```
-curator.authenticator.type
-```
-The type of the authentication system, currently supports either **none** or **redis**. For more information about these options refer to the Service page.
-
-```
-curator.authenticator.allow_creation
-```
-Set whether clients should be able to create documents as well as edit them. Chances are if you have a robust system it will be another service that is in charge of document creation.
-
-```
-curator.authenticator.redis_config.url
-```
-The address of a redis service to use, only used if `type` set to `redis`.
-
 ###http_server
 The 'http_server' section contains configuration for the HTTP endpoints allowing clients to connect to the inner workings of leaps.
 
@@ -244,17 +252,17 @@ A section determining whether SSL should be used for web requests, this covers b
 **NOTE**: This is considered a niche feature since it is assumed that leaps would normally reside behind a reverse proxy that mandates auth and encryption as required. If these options do not support your use case then please get in touch.
 
 ```
-enabled
+http_server.ssl.enabled
 ```
 Whether to enable SSL, if set true then you must provide valid paths for the next two fields. When SSL is enabled it is enforced, and requests not over SSL are rejected.
 
 ```
-certificate_path
+http_server.ssl.certificate_path
 ```
 The path of your certificate file.
 
 ```
-private_key_path
+http_server.ssl.private_key_path
 ```
 The path of your private key.
 
@@ -264,12 +272,12 @@ A section determining whether basic auth should be mandated for both websocket a
 **NOTE**: This is considered a niche feature since it is assumed that leaps would normally reside behind a reverse proxy that mandates auth and encryption as required. If these options do not support your use case then please get in touch.
 
 ```
-enabled
+http_server.basic_auth.enabled
 ```
 Set to true to enforce that all connecting clients are authenticated. This is basic auth, with passwords transfered as plain text, therefore it is recommended that you combine this option with SSL.
 
 ```
-htpasswd_path
+http_server.basic_auth.htpasswd_path
 ```
 The path to a htpasswd file containing the user credentials of all clients of your leaps service. Currently only SHA1 hashes are supported.
 

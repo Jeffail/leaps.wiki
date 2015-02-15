@@ -30,10 +30,9 @@ Here is a list of all currently supported storage options and how to configure t
 Leaps will happily share from your local filesystem. To configure this you specify 'file' as the type and simply give a directory path to the target directory:
 
 ```YAML
-curator:
-  storage:
-    type: file
-    store_directory: ./test
+storage:
+  type: file
+  store_directory: ./test
 ```
 
 A user may connect and edit any files within the chosen directory by connecting to the relative file path. If you only wish to share a since file then the `store_directory` may instead point to that file.
@@ -45,15 +44,14 @@ To use an SQL service as your storage solution you specify the type (e.g. mysql,
 ###MYSQL Example
 
 ```YAML
-curator
-  storage:
-    type: mysql
-    sql:
-      dsn: leapsuser:leapspass@tcp(localhost:3306)/leaps
-      db_table:
-        table: leaps_documents
-        id_column: ID
-        content_column: CONTENT
+storage:
+  type: mysql
+  sql:
+    dsn: leapsuser:leapspass@tcp(localhost:3306)/leaps
+    db_table:
+      table: leaps_documents
+      id_column: ID
+      content_column: CONTENT
 ```
 
 ###PostgreSQL Example
@@ -61,11 +59,10 @@ curator
 Using default db_table values
 
 ```YAML
-curator:
-  storage:
-    type: postgres
-    sql:
-      dsn: postgres://leapsuser:leapspass@localhost:5432/leaps?sslmode=disable
+storage:
+  type: postgres
+  sql:
+    dsn: postgres://leapsuser:leapspass@localhost:5432/leaps?sslmode=disable
 ```
 
 ##Serving Static Files

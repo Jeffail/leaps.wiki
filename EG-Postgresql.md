@@ -42,15 +42,14 @@ Whether you have loaded a config file or not you can get a full summary of the l
 Let's make a simple configuration for accessing a postgreSQL table. We haven't got a web server installed, but leaps is able to serve static files itself, so we shall also configure a static file location.
 
 ```yaml
-curator:
-  storage:
-    type: postgres
-    sql:
-      dsn: postgres://leaps:leaps@localhost:5432/leaps?sslmode=disable
-      db_table:
-        table: documents
-        id_column: ID
-        content_column: CONTENT
+storage:
+  type: postgres
+  sql:
+    dsn: postgres://leaps:leaps@localhost:5432/leaps?sslmode=disable
+    db_table:
+      table: documents
+      id_column: ID
+      content_column: CONTENT
 http_server:
   static_path: /
   socket_path: /socket

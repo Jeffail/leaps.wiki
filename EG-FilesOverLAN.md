@@ -37,15 +37,14 @@ logger:
 stats:
   prefix: leaps
   retain_internal: true
-curator:
-  storage:
-    type: file
-    store_directory: .
-  authenticator:
-    type: file
-    file_config:
-      share_path: .
-      path: /files
+storage:
+  type: file
+  store_directory: .
+authenticator:
+  type: file
+  file_config:
+    share_path: .
+    path: /files
 http_server:
   static_path: /
   socket_path: /socket
@@ -53,7 +52,7 @@ http_server:
   www_dir: /etc/leaps/www/share_dir
 ```
 
-The values `curator.storage.store_directory` and `authenticator.file_config.share_path` should both point to our desired share path. Right now it's set to share whichever directory leaps is run in. You can change these values into any directory or file path, relative or absolute.
+The values `storage.store_directory` and `authenticator.file_config.share_path` should both point to our desired share path. Right now it's set to share whichever directory leaps is run in. You can change these values into any directory or file path, relative or absolute.
 
 The HTTP address to bind to is set with `http_server.address`. Currently we bind to port 8001, you might want to change this.
 
