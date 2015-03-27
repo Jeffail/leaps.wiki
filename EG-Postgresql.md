@@ -131,7 +131,7 @@ If it worked then you should be able to open the page in multiple browser tabs a
 
 ## Step five, run as a daemon
 
-Leaps comes with an init.d script that runs leaps when the server boots up. You can install the script with `sudo ./install-linux.sh --init-daemon`, this also copies the leaps binary into `/usr/sbin/leaps`, and copies a default config file into `/etc/leaps/config.yaml`.
+Leaps comes with an init.d script that runs leaps when the server boots up. You can install the script with `sudo ./scripts/install-linux.sh --init-daemon`, this also copies the leaps binary into `/usr/sbin/leaps`, and copies a default config file into `/etc/leaps/config.yaml`.
 
 Since we already have our own configuration lets overwrite the installed config with
 

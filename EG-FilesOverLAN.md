@@ -18,7 +18,7 @@ We are going to install leaps, this copies the binary into `/usr/sbin/leaps` and
 **NOTE**: Leaps can be installed with the `--init-daemon` option which launches it at boot up, we do **not** want this, so if you have previously installed leaps then uninstall it before proceeding.
 
 ```bash
-sudo ./install-linux.sh
+sudo ./scripts/install-linux.sh
 ```
 
 ## Step two, configure leaps
