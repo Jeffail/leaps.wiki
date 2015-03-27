@@ -3,7 +3,7 @@ Share Files Over LAN
 
 Leaps has built in capabilities to share your local file system, this can be used to easily and quickly set up pair programming environments over LAN. Here is an example of sharing a source directory tree.
 
-##Step one, download and extract
+## Step one, download and extract
 
 ```bash
 wget https://github.com/Jeffail/leaps/releases/download/v0.2.1/leaps-linux_amd64.tar.gz -O leaps.tar.gz
@@ -15,13 +15,13 @@ Here we have downloaded the linux 64-bit binary, change the url to suit your arc
 
 We are going to install leaps, this copies the binary into `/usr/sbin/leaps` and some config and static web files into `/etc/leaps`.
 
-**NOTE**: Leaps can be installed with the `--daemon` option which launches it at boot up, we do **not** want this, so if you have previously installed leaps then uninstall it before proceeding.
+**NOTE**: Leaps can be installed with the `--init-daemon` option which launches it at boot up, we do **not** want this, so if you have previously installed leaps then uninstall it before proceeding.
 
 ```bash
-sudo ./install.sh
+sudo ./install-linux.sh
 ```
 
-##Step two, configure leaps
+## Step two, configure leaps
 
 After installing we ended up with a default config file in `/etc/leaps/config.yaml`, we need to replace this with a configuration for local file system access. Leaps comes with a premade file for our purposes in `./config/leaps_share.yaml`, so lets copy it:
 
@@ -62,7 +62,7 @@ Finally, the value `http_server.www_dir` points to a path containing our web cli
 ( cd /etc/leaps/www/share_dir && ./dl_ace.sh )
 ```
 
-##Step three, choose a directory to share
+## Step three, choose a directory to share
 
 That's it, you should now be ready to run leaps for sharing files. Navigate to your source code and run leaps:
 

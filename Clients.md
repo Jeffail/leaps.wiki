@@ -3,9 +3,9 @@ Leaps Clients
 
 Leaps aims to be extremely simple for the most basic use case, and incrementally more complex to suit your needs. This page outlines the client side of leaps, starting from the most basic example and gradually adding complexity around areas such as authentication, session and user handling.
 
-The leaps client is written in plain JavaScript, designed to work within a web browser. If you download a leaps package from the releases page then you can find the client scripts in the 'js' directory. Each file is a different combination of leaps client components to use based on your requirements, if you're not sure which one to use then choose either leaps-all.js or leaps-all-min.js.
+The leaps client is written in plain JavaScript, designed to work within a web browser. If you download a leaps package from the releases page then you can find the client scripts in the 'js' directory. Both scripts contain the same code, except the `leaps-min.js` file is a compressed version that is harder to debug.
 
-Once you've picked your client script place it somewhere in your web directory and include the script in your webpage. To activate leaps you must first connect to the leaps service, and then you must join or create a document. Here is a basic example:
+Once you have picked your client script place it somewhere in your web directory and include the script in your webpage. To activate leaps you must first connect to the leaps service, and then you must join or create a document. Here is a basic example:
 
 ```JavaScript
 var client = new leap_client();
@@ -21,11 +21,11 @@ window.onload = function() {
 }
 ```
 
-The path to use for connecting to a leaps service will depend on your service configuration. Once a document is joined by the leaps client it will begin synchronizing with the server, and therefore any other users connected to the same document. This of course means nothing if you aren't presenting the document in the web page somehow.
+The path to use for connecting to a leaps service will depend on your service configuration. Once a document is joined by the leaps client it will begin synchronizing with the server, and therefore any other users connected to the same document. This of course means nothing if you are not presenting the document in the web page somehow, so that is the next step.
 
-##Editors
+## Editors
 
-Leaps itself isn't a text editor solution, it is a service that runs in the background to keep an existing editor solution synchronized with other users. Therefore, to present a leaps document in your web page you need to choose an editor. Currently, you have these options:
+Leaps itself is not a text editor solution, it is a service that runs in the background to keep an existing editor solution synchronized with other users. Therefore, to present a leaps document in your web page you need to choose an editor. Currently, you have these options:
 
 - [Ace Editor](http://ace.c9.io/)
 - [CodeMirror](http://codemirror.net/)
@@ -33,7 +33,7 @@ Leaps itself isn't a text editor solution, it is a service that runs in the back
 
 Regardless of which editor you choose, the act of binding leaps to that document is almost the exact same. It looks like this:
 
-###Ace Editor
+### Ace Editor
 
 ```JavaScript
 var ace_editor = ace.edit("editor");
@@ -44,7 +44,7 @@ leaps_client.bind_ace_editor(ace_editor);
 // Connect leaps and join document, etc
 ```
 
-###CodeMirror
+### CodeMirror
 
 ```JavaScript
 var codemirror_editor = CodeMirror.fromTextArea(document.getElementById("editor"));
@@ -55,7 +55,7 @@ leaps_client.bind_codemirror(codemirror_editor);
 // Connect leaps and join document, etc
 ```
 
-###Textarea
+### Textarea
 
 ```JavaScript
 var leaps_client = new leap_client();
@@ -64,11 +64,11 @@ leaps_client.bind_textarea(document.getElementById("leaps-textarea"));
 // Connect leaps and join document, etc
 ```
 
-That's it, this should be enough to have a working browser based leaps editor. However, it's good practice to handle any errors and/or disconnects yourself.
+Technically, that is all you need to have a fully functioning leaps synchronized editor in your web page. However, it is good practice to handle any errors and/or disconnects yourself.
 
-##Handling Errors and Disconnections
+## Handling Errors and Disconnections
 
-Leaps will emit events for errors and disconnections, to use these for recovering your client subscribe like so:
+Leaps will emit events for errors and disconnections, to use these for recovering your client you can subscribe like so:
 
 ```JavaScript
 leaps_client.on("error", function(err) {
@@ -84,11 +84,11 @@ leaps_client.on("disconnect", function() {
 
 When leaps emits an error it will also disconnect, depending on the error severity this may not result in the disconnect event being emitted. If a disconnect is unexpected, or an error occurs, then you need to construct a new instance of leap_client in order to reconnect to the document.
 
-##Other Events
+## Other Events
 
-The leaps client emits a variety of events that can also be used to further improve your interface, here is a full list.
+The leaps client emits a variety of events that can also be used to further improve your interface, here is a full list of all event types.
 
-###connect
+### connect
 
 ```JavaScript
 leaps_client.on("connect", function() {
@@ -96,7 +96,7 @@ leaps_client.on("connect", function() {
 
 Occurs when the leaps client is connected to the target server.
 
-###disconnect
+### disconnect
 
 ```JavaScript
 leaps_client.on("disconnect", function() {
@@ -104,7 +104,7 @@ leaps_client.on("disconnect", function() {
 
 Occurs when the leaps client is no longer connected to the target server.
 
-###document
+### document
 
 ```JavaScript
 leaps_client.on("document", function(doc) {
@@ -116,7 +116,7 @@ Arguments:
 
 - document doc, a document object (outlined below)
 
-###transforms
+### transforms
 
 ```JavaScript
 leaps_client.on("transforms", function(transforms) {
@@ -128,7 +128,7 @@ Arguments:
 
 - transform[] transforms, an array of transform objects (outlined below)
 
-###user
+### user
 
 ```JavaScript
 leaps_client.on("user", function(user_update) {
@@ -140,7 +140,7 @@ Arguments:
 
 - user\_object user\_update, a user\_object containing updates about a specific user (outlined below)
 
-###error
+### error
 
 ```JavaScript
 leaps_client.on("error", function(err) {
@@ -152,9 +152,9 @@ Arguments:
 
 - string err, a string containing the error message
 
-##User Authentication
+## User Authentication
 
-There are multiple solutions for adding user authorization when connecting to documents through leaps. When an authentication method is being used you must provide a user token when joining or creating documents. This is given as a second arguement to the join_document and create_document methods like so:
+There are multiple solutions for adding user authorization when connecting to documents through leaps. When an authentication method is being used you must provide a user token when joining or creating documents. This is given as a second arguement to the join\_document and create\_document methods like so:
 
 ```JavaScript
 leaps_client.on("connect", function() {
@@ -164,7 +164,7 @@ leaps_client.on("connect", function() {
 
 The origin of user_token will vary depending on the solution you have, but generally this will come from another service you have that checks document access to a user and generates a one use access token.
 
-##Sending meta data
+## Sending meta data
 
 It's possible to send metadata from one user to all other users connected to a document through leaps. Messages that are dispatched will be received by all other users through the `user` event. To do this you call `leaps_client.send_message` with a string argument. You can use `JSON.stringify` to send objects, but make sure that you remember to parse the output.
 
@@ -183,9 +183,9 @@ leaps_client.send_message(JSON.stringify({
 });
 ```
 
-##Types
+## Types
 
-###document
+### document
 
 A document is an object of the following format:
 ```JavaScript
@@ -195,7 +195,7 @@ A document is an object of the following format:
 }
 ```
 
-###transform
+### transform
 
 A transform is an object describing a specific change of a document. The object will differ depending on the type of the document, but for text documents it will be of the format:
 ```JavaScript
@@ -207,7 +207,7 @@ A transform is an object describing a specific change of a document. The object 
 }
 ```
 
-###user_object
+### user_object
 
 A user object always contains a 'user_id' field and the boolean field 'active', all other fields are optional and should be validated as existing before using.
 ```JavaScript

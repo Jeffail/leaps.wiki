@@ -1,9 +1,9 @@
 Leaps Configuration
 ===================
 
-In leaps everything is set in a single configuration file in either JSON or YAML format. For a quick look at some examples check out the ./config directory in the release packages, or to generate a new file with all default values you can run leaps with the --print-yaml or --print-json flags.
+In leaps everything is set in a single configuration file in either JSON or YAML format. For a quick look at some examples check out the `./config` directory in the release packages, or to generate a new file with all default values you can run leaps with the `--print-yaml` or `--print-json` flags.
 
-To get this page started here's the default settings for all configuration fields in YAML format:
+To get this page started here is the default settings for all configuration fields in YAML format:
 
 ```YAML
 num_processes: 8
@@ -71,22 +71,18 @@ stats_server:
   request_timeout_s: 10
 ```
 
-Here's the breakdown of each section:
+Here is the breakdown of each section:
 
-###num_processes
+### `num_processes`
 Simply the number of threads the service should run across. If you are not sure then it is best to leave this at 1.
 
-###Logger
+## Logger
 The configuration options for the leaps logging system.
 
-```
-logger.prefix
-```
+### `logger.prefix`
 A prefix for each log event, to distinguish it from other services.
 
-```
-logger.level
-```
+### `logger.level`
 The maximum priority level of which log events should be emitted. Values can be one of the following:
 - **FATAL**
 - **ERROR**
@@ -96,63 +92,43 @@ The maximum priority level of which log events should be emitted. Values can be 
 - **TRACE**
 - **ALL**
 
-```
-logger.add_timestamp
-```
+### `logger.add_timestamp`
 A true/false value indicating whether timestamps should be prepended to log entries.
 
-###Stats
+## Stats
 The configuration options for the leaps stats system.
 
-```
-stats.job_buffer
-```
+### `stats.job_buffer`
 The maximum number of internal stats jobs to buffer.
 
-```
-stats.prefix
-```
+### `stats.prefix`
 The prefix to use for all stats recording to distinguish them from other services.
 
-```
-stats.retain_internal
-```
+### `stats.retain_internal`
 Choose whether or not to track stats. Set this to false if you do not intend to use stats.
 
-```
-stats.statsd_address
-```
+### `stats.statsd_address`
 Currently not implemented
 
-####storage
+## Storage
 Determines how documents should be obtained and retained.
 
-```
-storage.type
-```
+### `storage.type`
 The type of the storage solution, options are currently: **memory**, **file**, **mysql** and **postgres**.
 
-```
-storage.name
-```
+### `storage.name`
 Currently unused.
 
-```
-storage.store_directory
-```
+### `storage.store_directory`
 When using **file** storage this is the directory to store those files within.
 
-####storage.sql
+### `storage.sql`
 When using an SQL database **mysql** or **postgres** this contains the options for that database.
 
-```
-storage.sql.dsn
-```
+### `storage.sql.dsn`
 The DSN (data source name) of the SQL source.
 
-```
-storage.sql.db_table
-```
+### `storage.sql.db_table`
 The table and layout to use with the SQL database.
 
 ```
@@ -162,154 +138,104 @@ storage.sql.db_table.content_column
 ```
 These are the table and column names that leaps should use when storing and reading documents.
 
-####authenticator
+## Authenticator
 Configuration options for an authentication system within leaps, for validating that a user is able to access or create a document.
 
-```
-authenticator.type
-```
+### `authenticator.type`
 The type of the authentication system, currently supports either **none** or **redis**. For more information about these options refer to the Service page.
 
-```
-authenticator.allow_creation
-```
+### `authenticator.allow_creation`
 Set whether clients should be able to create documents as well as edit them. Chances are if you have a robust system it will be another service that is in charge of document creation.
 
-```
-authenticator.redis_config.url
-```
+### `authenticator.redis_config.url`
 The address of a redis service to use, only used if `type` set to `redis`.
 
-###curator
+## Curator
 The configuration for the core components of leaps
 
-####curator.binder
+### `curator.binder`
 Some config options for setting internal behaviour of a leaps binder, which is a broker for clients connected to a single document.
 
-```
-curator.binder.flush_period_ms
-```
+### `curator.binder.flush_period_ms`
 The period of time, in milliseconds, at which to 'flush' a document while it is being live edited. A flush consists of loading the document in memory, applying all unapplied transforms, and storing the document.
 
-```
-curator.binder.retention_period_s
-```
+### `curator.binder.retention_period_s`
 The period of time, in seconds, for which old and applied transforms should be retained by the model. The higher this value the more transforms will be held in memory.
 
-```
-curator.binder.kick_period_ms
-```
+### `curator.binder.kick_period_ms`
 The period of time, in milliseconds, for which a model should be willing to wait for a client to accept a message. This value should be left alone unless you know what you are doing.
 
-```
-curator.binder.close_inactivity_period_s
-```
+### `curator.binder.close_inactivity_period_s`
 The period of time, in seconds, for which a document model should remain in memory without an active client attached.
 
-You should note that keeping the document model open without active clients actually has a very low memory footprint, since transforms are only kept in memory for as long as **retention_period_s**, and the document content itself isn't kept in memory at all. Therefore, even though closing document models is safe, it isn't quite as important to have them shutdown as you may originally be inclined to believe.
+You should note that keeping the document model open without active clients actually has a very low memory footprint, since transforms are only kept in memory for as long as **retention_period_s**, and the document content itself is not kept in memory at all. Therefore, even though closing document models is safe, it is not quite as important to have them shutdown as you may originally be inclined to believe.
 
-```
-curator.binder.transform_model.max_document_size
-```
+### `curator.binder.transform_model.max_document_size`
 The maximum size, in bytes, that the document content should consume before further additions are not permitted.
 
-```
-curator.binder.transform_model.max_transform_length
-```
+### `curator.binder.transform_model.max_transform_length`
 The maximum size, in bytes, that a single transform should be permitted to carry. Transforms exceeding this value will be discarded and an error returned to the sending client.
 
-###http_server
-The 'http_server' section contains configuration for the HTTP endpoints allowing clients to connect to the inner workings of leaps.
+## HTTP Server
+The `http_server` section contains configuration for the HTTP endpoints allowing clients to connect to the inner workings of leaps.
 
-```
-http_server.static_path
-```
+### `http_server.static_path`
 The url endpoint to serve static files at.
 
-```
-http_server.socket_path
-```
+### `http_server.socket_path`
 The url endpoint to serve websockets at.
 
-```
-http_server.address
-```
+### `http_server.address`
 The address to bind the service to.
 
-```
-http_server.www_dir
-```
+### `http_server.www_dir`
 The directory to search for static files.
 
-```
-http_server.binder.bind_send_timeout_ms
-```
+### `http_server.binder.bind_send_timeout_ms`
 A timeout for internal queries in milliseconds.
 
-###http_server.ssl
+### `http_server.ssl`
 A section determining whether SSL should be used for web requests, this covers both websockets and static file serving.
 
 **NOTE**: This is considered a niche feature since it is assumed that leaps would normally reside behind a reverse proxy that mandates auth and encryption as required. If these options do not support your use case then please get in touch.
 
-```
-http_server.ssl.enabled
-```
+### `http_server.ssl.enabled`
 Whether to enable SSL, if set true then you must provide valid paths for the next two fields. When SSL is enabled it is enforced, and requests not over SSL are rejected.
 
-```
-http_server.ssl.certificate_path
-```
+### `http_server.ssl.certificate_path`
 The path of your certificate file.
 
-```
-http_server.ssl.private_key_path
-```
+### `http_server.ssl.private_key_path`
 The path of your private key.
 
-###http_server.basic_auth
+### `http_server.basic_auth`
 A section determining whether basic auth should be mandated for both websocket and static file requests.
 
 **NOTE**: This is considered a niche feature since it is assumed that leaps would normally reside behind a reverse proxy that mandates auth and encryption as required. If these options do not support your use case then please get in touch.
 
-```
-http_server.basic_auth.enabled
-```
+### `http_server.basic_auth.enabled`
 Set to true to enforce that all connecting clients are authenticated. This is basic auth, with passwords transfered as plain text, therefore it is recommended that you combine this option with SSL.
 
-```
-http_server.basic_auth.htpasswd_path
-```
+### `http_server.basic_auth.htpasswd_path`
 The path to a htpasswd file containing the user credentials of all clients of your leaps service. Currently only SHA1 hashes are supported.
 
-###stats_server
-The 'stats_server' section contains configuration for the statistics counting, and exposing through HTTP, of leaps.
+## Stats Server
+The `stats_server` section contains configuration for the statistics counting, and exposing through HTTP, of leaps.
 
-```
-stats_server.static_path
-```
+### `stats_server.static_path`
 The url path to serve static files at.
 
-```
-stats_server.stats_path
-```
+### `stats_server.stats_path`
 The url path to serve JSON formatted statistics at.
 
-```
-stats_server.address
-```
+### `stats_server.address`
 The address to bind to for leaps statistics (this should be a different port to the main service).
 
-```
-stats_server.www_dir
-```
+### `stats_server.www_dir`
 The directory to search for static files.
 
-```
-stats_server.stat_timeout_ms
-```
+### `stats_server.stat_timeout_ms`
 A timeout for waiting for a stats response from the internal process.
 
-```
-stats_server.request_timeout_s
-```
+### `stats_server.request_timeout_s`
 A general HTTP request timeout.

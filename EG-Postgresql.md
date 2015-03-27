@@ -3,7 +3,7 @@ Leaps with postgreSQL
 
 Leaps works with many document storage solutions, postgreSQL is more suited for large scale web applications. Here is a quick example of connecting the two together.
 
-##Step one, download and extract
+## Step one, download and extract
 
 ```bash
 wget https://github.com/Jeffail/leaps/releases/download/v0.2.1/leaps-linux_amd64.tar.gz -O leaps.tar.gz
@@ -33,7 +33,7 @@ sudo -u leaps psql -d leaps -c "CREATE TABLE documents (ID varchar(200) PRIMARY 
 sudo -u leaps psql -d leaps -c "INSERT INTO documents (ID, CONTENT) VALUES ('example_doc', 'Hello world');"
 ```
 
-##Step two, configuration
+## Step two, configuration
 
 Using leaps is all about configuration, when you run leaps you can specify a config file with `-c example.yaml`, otherwise the default values are used.
 
@@ -69,7 +69,7 @@ mkdir ./www
 
 Save the above configuration as config.yaml and we can now move on.
 
-##Step three, run leaps
+## Step three, run leaps
 
 To use our new config file we can run leaps as follows...
 
@@ -89,7 +89,7 @@ Launching a leaps instance, use CTRL+C to close.
 
 Otherwise if you see something like `Curator error: failed to prepare create statement: dial tcp 127.0.0.1:5432: connection refused` then your DSN is wrong or postgreSQL isn't running.
 
-##Step four, write the client
+## Step four, write the client
 
 The leaps client library can be found in ./js, the only script you need is leaps-all.js or leaps-all-min.js, which has support for all editors. However, since we're only using a textarea we can use the smaller leaps-textarea.js script. Copy this script into your ./www directory.
 
@@ -129,9 +129,9 @@ The page is pretty ugly, but it should bind a fresh leaps client to the textarea
 
 If it worked then you should be able to open the page in multiple browser tabs and see edits sync across all of them, and that's it!
 
-##Step five, run as a daemon
+## Step five, run as a daemon
 
-Leaps comes with an init.d script that runs leaps when the server boots up. You can install the script with `sudo ./install.sh --daemon`, this also copies the leaps binary into `/usr/sbin/leaps`, and copies a default config file into `/etc/leaps/config.yaml`.
+Leaps comes with an init.d script that runs leaps when the server boots up. You can install the script with `sudo ./install-linux.sh --init-daemon`, this also copies the leaps binary into `/usr/sbin/leaps`, and copies a default config file into `/etc/leaps/config.yaml`.
 
 Since we already have our own configuration lets overwrite the installed config with
 

@@ -9,7 +9,7 @@ For a more in depth run down of the configuration options available check out [[
 
 For more information on how leaps works and how to use it read on.
 
-##What leaps does
+## What leaps does
 
 Leaps is designed to both be capable of elegantly dropping into your existing platform, or to simply become a standalone platform of its own. Let's start by taking a simple look at what leaps does:
 
@@ -21,11 +21,11 @@ A greyed out component is optional, and without configuration will remain pretty
 
 Keeping documents in memory, however, will very quickly consume your resources. It also means documents are lost if the service is restarted, so we obviously want to use a more robust storage solution if possible. Using any of the currently supported storage solutions can be done with simple configuration changes.
 
-##Storage
+## Storage
 
 Here is a list of all currently supported storage options and how to configure them.
 
-###Files
+### Files
 
 Leaps will happily share from your local filesystem. To configure this you specify 'file' as the type and simply give a directory path to the target directory:
 
@@ -37,11 +37,11 @@ storage:
 
 A user may connect and edit any files within the chosen directory by connecting to the relative file path. If you only wish to share a since file then the `store_directory` may instead point to that file.
 
-###SQL
+### SQL
 
 To use an SQL service as your storage solution you specify the type (e.g. mysql, postgres, etc), and then you need to provide a DSN (data source name) to the database and the table name and column names for the documents to be stored under. The following examples show the default 'db_table' values, so if your database is set up this way you can actually leave them out.
 
-###MYSQL Example
+### MYSQL Example
 
 ```YAML
 storage:
@@ -54,7 +54,7 @@ storage:
       content_column: CONTENT
 ```
 
-###PostgreSQL Example
+### PostgreSQL Example
 
 Using default db_table values
 
@@ -65,7 +65,7 @@ storage:
     dsn: postgres://leapsuser:leapspass@localhost:5432/leaps?sslmode=disable
 ```
 
-##Serving Static Files
+## Serving Static Files
 
 Leaps will assume that your static web files are being served elsewhere (this is recommended), however, leaps is capable of serving basic web pages itself. If your intention is to have a quick and simple deployment this can be a good option.
 
@@ -81,13 +81,13 @@ http_server:
 
 In this example we serve all of our static files at '/', and look for these files within './static/example', whilst still serving our websocket connections at '/socket'.
 
-##Authentication
+## Authentication
 
 Leaps has the capability to enforce authentication of document joining and creation through one time use session keys. To use this you simply configure how these session keys should be accessed by leaps, create those keys with your auth service once a user is validated, and in the client code you submit the session key along with your document join request.
 
 There is currently only one configurable solution for sharing session keys with leaps, but new options can be easily and quickly added so please make a request if this interests you.
 
-###Redis Authentication
+### Redis Authentication
 
 Your authentication service can share session keys through Redis, to do this you store a new key/value pair where the value is the ID of the target document the client wishes to access. When a client then connects to leaps it provides the key as well as the document ID, and leaps validates this key before deleting it.
 
@@ -111,7 +111,7 @@ leaps_client.join_document(document_id, session_key);
 
 And leaps will handle the rest.
 
-##Logging
+## Logging
 
 Leaps currently only sends log events to stdout. Leaps supports seven log levels:
 - **FATAL**
@@ -131,7 +131,7 @@ logger:
 
 Here we set it to INFO, which is also the default value.
 
-##Statistics Page
+## Statistics Page
 
 Sometimes log events aren't enough to easily observe the performance and behaviour of your service, some internal events within leaps are tracked as statistics. To view the statistics leaps is designed to return a JSON structure of them through an HTTP GET request. The endpoint for the request is configured, and should always be hosted at a different port to the main service.
 
