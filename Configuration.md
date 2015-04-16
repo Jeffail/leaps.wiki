@@ -3,7 +3,20 @@ Leaps Configuration
 
 In leaps everything is set in a single configuration file in either JSON or YAML format. For a quick look at some examples check out the `./config` directory in the release packages, or to generate a new file with all default values you can run leaps with the `--print-yaml` or `--print-json` flags.
 
-To get this page started here is the default settings for all configuration fields in YAML format:
+When running leaps you can specify the location of the configuration file with the flag `-c`. If, however, you omit this flag then leaps will search for a config file and use the first it finds from the following list of candidates:
+
+- `<PATH_OF_BINARY>/config.yaml`
+- `<PATH_OF_BINARY>/config/leaps.yaml`
+- `<PATH_OF_BINARY>/config.json`
+- `<PATH_OF_BINARY>/config/leaps.json`
+- `<WORKING_DIRECTORY>/leaps.yaml`
+- `<WORKING_DIRECTORY>/leaps.json`
+- `/etc/leaps.yaml`
+- `/etc/leaps.json`
+- `/etc/leaps/config.yaml`
+- `/etc/leaps/config.json`
+
+Here is the default settings for all configuration fields in YAML format:
 
 ```YAML
 num_processes: 8
@@ -190,6 +203,8 @@ The address to bind the service to.
 
 #### `http_server.www_dir`
 The directory to search for static files.
+
+**NOTE:** If this path is relative then **the path will be resolved from the directory of the binary file**.
 
 #### `http_server.binder.bind_send_timeout_ms`
 A timeout for internal queries in milliseconds.
