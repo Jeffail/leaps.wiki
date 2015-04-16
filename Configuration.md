@@ -249,6 +249,8 @@ The address to bind to for leaps statistics (this should be a different port to 
 #### `stats_server.www_dir`
 The directory to search for static files.
 
+**NOTE:** If this path is relative then **the path will be resolved from the directory of the binary file**.
+
 #### `stats_server.stat_timeout_ms`
 A timeout for waiting for a stats response from the internal process.
 
