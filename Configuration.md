@@ -5,16 +5,18 @@ In leaps everything is set in a single configuration file in either JSON or YAML
 
 When running leaps you can specify the location of the configuration file with the flag `-c`. If, however, you omit this flag then leaps will search for a config file and use the first it finds from the following list of candidates:
 
-- `<PATH_OF_BINARY>/config.yaml`
-- `<PATH_OF_BINARY>/config/leaps.yaml`
-- `<PATH_OF_BINARY>/config.json`
-- `<PATH_OF_BINARY>/config/leaps.json`
+- `<PATH_OF_BINARY>/../config.yaml`
+- `<PATH_OF_BINARY>/../config/leaps.yaml`
+- `<PATH_OF_BINARY>/../config.json`
+- `<PATH_OF_BINARY>/../config/leaps.json`
 - `<WORKING_DIRECTORY>/leaps.yaml`
 - `<WORKING_DIRECTORY>/leaps.json`
 - `/etc/leaps.yaml`
 - `/etc/leaps.json`
 - `/etc/leaps/config.yaml`
 - `/etc/leaps/config.json`
+
+**NOTE:** <PATH_OF_BINARY> in this case is the directory the binary `leaps` is stored in, we search for config files from the parent of this directory (since we assume the directory itself is the `bin` folder).
 
 Here is the default settings for all configuration fields in YAML format:
 

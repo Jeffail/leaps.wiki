@@ -35,7 +35,7 @@ storage:
   store_directory: ./test
 ```
 
-A user may connect and edit any files within the chosen directory by connecting to the relative file path. If you only wish to share a since file then the `store_directory` may instead point to that file.
+A user may connect and edit any files within the chosen directory by connecting to the relative file path. If you only wish to share a single file then the `store_directory` may instead point to that file.
 
 ### SQL
 
@@ -76,10 +76,10 @@ http_server:
   static_path: /
   socket_path: /socket
   address: :8080
-  www_dir: ./static/example
+  www_dir: ../static/example
 ```
 
-In this example we serve all of our static files at '/', and look for these files within './static/example', whilst still serving our websocket connections at '/socket'.
+In this example we serve all of our static files at '/', and look for these files within '../static/example' (relative to the path of the binary), whilst still serving our websocket connections at '/socket'.
 
 ## Authentication
 
@@ -142,7 +142,7 @@ stats_server:
   static_path: /
   stats_path: /stats
   address: :4040
-  www_dir: ./static/stats
+  www_dir: ../static/stats
 ```
 
 This config uses the provided stats page at ./static/stats. With this configuration you can view the stats page at http://localhost:4040.

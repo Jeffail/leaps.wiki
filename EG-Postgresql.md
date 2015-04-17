@@ -35,7 +35,7 @@ sudo -u leaps psql -d leaps -c "INSERT INTO documents (ID, CONTENT) VALUES ('exa
 
 ## Step two, configuration
 
-Using leaps is all about configuration, when you run leaps you can specify a config file with `-c example.yaml`, otherwise the default values are used.
+Using leaps is all about configuration, when you run leaps you can specify a config file with `-c example.yaml`, otherwise leaps will look for config files in a list of standard locations (find these in the configuration documentation), failing that the default values are used.
 
 Whether you have loaded a config file or not you can get a full summary of the loaded config values with `--print-yaml` or `--print-json`, this is useful for generating a fresh config or validating that your configuration was correct.
 
@@ -54,27 +54,25 @@ http_server:
   static_path: /
   socket_path: /socket
   address: :8080
-  www_dir: ./www
+  www_dir: ../www
 ```
-
-This config file leaves out most options as the defaults are sufficient, you can get the full list of values with `--print-yaml`.
 
 To set up postgreSQL we specify that we want to use 'postgres' as our storage type, a [data source name](https://en.wikipedia.org/wiki/Data_source_name) for our database and the table and column names for ID and content fields.
 
-To set up the static file hosting we simply specify the url paths for static files as well as websocket connections, an address to bind to and the folder to search for static files within. Let's also quickly make the www dir in our current directory.
+To set up the static file hosting we simply specify the url paths for static files as well as websocket connections, an address to bind to and the folder to search for static files within (**NOTE:** this is relative to the binary location). Let's also quickly make the www dir in our current directory.
 
 ```bash
 mkdir ./www
 ```
 
-Save the above configuration as config.yaml and we can now move on.
+Save the above configuration as `./config.yaml` and we can now move on.
 
 ## Step three, run leaps
 
 To use our new config file we can run leaps as follows...
 
 ```bash
-./leaps -c ./config.yaml
+./bin/leaps -c ./config.yaml
 ```
 
 This should output:
@@ -131,36 +129,4 @@ If it worked then you should be able to open the page in multiple browser tabs a
 
 ## Step five, run as a daemon
 
-Leaps comes with an init.d script that runs leaps when the server boots up. You can install the script with `sudo ./scripts/install-linux.sh --init-daemon`, this also copies the leaps binary into `/usr/sbin/leaps`, and copies a default config file into `/etc/leaps/config.yaml`.
-
-Since we already have our own configuration lets overwrite the installed config with
-
-```bash
-sudo cp ./config.yaml /etc/leaps/config.yaml
-```
-
-and also copy our web client over
-
-```bash
-sudo mv ./www /etc/leaps/www/psql_client
-```
-
-With these files moved we now need to edit our configuration
-
-```bash
-sudo vim /etc/leaps/config.yaml
-```
-
-and change the following last line
-
-```yaml
-	www_dir: ./www
-```
-
-to point to the new client directory
-
-```yaml
-	www_dir: /etc/leaps/www/psql_client
-```
-
-That's it, make sure you are no longer running leaps and then do `sudo service leaps start`, logging should appear in `/var/log/leaps.log`.
+Leaps comes with both init.d and supervisor example scripts that will run leaps automatically when the server boots up. Installing either of these scripts is quick and easy, for more info read `./scripts/README.md`.

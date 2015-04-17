@@ -13,20 +13,18 @@ cd leaps
 
 Here we have downloaded the linux 64-bit binary, change the url to suit your architecture of choice (find them at [github releases](https://github.com/Jeffail/leaps/releases)).
 
-We are going to install leaps, this copies the binary into `/usr/sbin/leaps` and some config and static web files into `/etc/leaps`.
+Now lets copy this folder to somewhere memorable:
 
-**NOTE**: Leaps can be installed with the `--init-daemon` option which launches it at boot up, we do **not** want this, so if you have previously installed leaps then uninstall it before proceeding.
+`cp -R ./leaps /opt/leaps`
 
-```bash
-sudo ./scripts/install-linux.sh
-```
+And optionally add the directory `/opt/leaps/bin` to your PATH environment variable (otherwise you will need to run leaps with `/opt/leaps/bin/leaps`).
 
 ## Step two, configure leaps
 
-After installing we ended up with a default config file in `/etc/leaps/config.yaml`, we need to replace this with a configuration for local file system access. Leaps comes with a premade file for our purposes in `./config/leaps_share.yaml`, so lets copy it:
+If we run leaps from `/opt/leaps/bin/leaps` (or wherever you placed it) then it will automatically select a `config.yaml` file in the parent directory (`/opt/leaps/config.yaml`). Let's copy this file from one of the examples:
 
 ```bash
-cp ./config/leaps_share.yaml /etc/leaps/config.yaml
+cp /opt/leaps/config/leaps_share.yaml /opt/leaps/config.yaml
 ```
 
 Read the new config and you should see:
@@ -49,17 +47,17 @@ http_server:
   static_path: /
   socket_path: /socket
   address: :8001
-  www_dir: /etc/leaps/www/share_dir
+  www_dir: ../static/share_dir
 ```
 
-The values `storage.store_directory` and `authenticator.file_config.share_path` should both point to our desired share path. Right now it's set to share whichever directory leaps is run in. You can change these values into any directory or file path, relative or absolute.
+The values `storage.store_directory` and `authenticator.file_config.share_path` should both point to our desired share path. Right now it's set to share whichever directory leaps is run in since it is relative to the current working directory. You can change these values into any directory or file path, relative or absolute.
 
 The HTTP address to bind to is set with `http_server.address`. Currently we bind to port 8001, you might want to change this.
 
-Finally, the value `http_server.www_dir` points to a path containing our web client static files. Leaps comes packed with a fully functional interface for editing local files in the ACE web editor, it uses a CDN to obtain the ACE js files. If you wish to download a local copy of these files you can do the following:
+Finally, the value `http_server.www_dir` points to a path containing our web client static files, this is instead relative to the leaps binary file. Leaps comes packed with a fully functional interface for editing local files in the ACE web editor, it uses a CDN to obtain the ACE js files. If you wish to download a local copy of these files you can do the following:
 
 ```bash
-( cd /etc/leaps/www/share_dir && ./dl_ace.sh )
+( cd /opt/leaps/static/share_dir && ./dl_ace.sh )
 ```
 
 ## Step three, choose a directory to share
@@ -69,7 +67,7 @@ That's it, you should now be ready to run leaps for sharing files. Navigate to y
 ```
 $ cd ~/src/code/cool_project_to_share
 $ leaps
-Config file not specified, reading from /etc/leaps/config.yaml
+Config file not specified, reading from /opt/leaps/config.yaml
 Launching a leaps instance, use CTRL+C to close.
 
 2015-01-20T23:02:31Z [leaps] <INFO> Serving file search API at path: /files
@@ -78,6 +76,4 @@ Launching a leaps instance, use CTRL+C to close.
 2015-01-20T23:02:31Z [leaps][stats] <INFO> Listening for stats requests at address: localhost:4040/stats
 ```
 
-You should see an output something like this, you don't need to specify the configuration file location since leaps checks for the path `/etc/leaps/config.yaml`.
-
-Now open a browser at the address `http://localhost:8001`, or whatever you changed the bind address to, and you should see the editing window. You can invite others to edit these files by finding out your LAN IP and giving them the URL `http://<yourIPhere>:8001`.
+You should see an output something like this. Now open a browser at the address `http://localhost:8001`, or whatever you changed the bind address to, and you should see the editing window. You can invite others to edit these files by finding out your LAN IP and giving them the URL `http://<yourIPhere>:8001`.
