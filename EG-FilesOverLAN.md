@@ -3,62 +3,32 @@ Share Files Over LAN
 
 Leaps has built in capabilities to share your local file system, this can be used to easily and quickly set up pair programming environments over LAN. Here is an example of sharing a source directory tree.
 
-## Step one, download and extract
+## Step one, download and extract somewhere memorable
+
+In this example we're placing leaps into `/opt/leaps`.
 
 ```bash
-wget https://github.com/Jeffail/leaps/releases/download/v0.3.0/leaps-linux_amd64.tar.gz -O leaps.tar.gz
-tar -xvf ./leaps.tar.gz
-cd leaps
+wget https://github.com/Jeffail/leaps/releases/download/v0.4.0/leaps-linux_amd64.tar.gz
+tar -xvf ./leaps-linux_amd64.tar.gz
+sudo mv ./leaps /opt/
+cd /opt/leaps
 ```
 
 Here we have downloaded the linux 64-bit binary, change the url to suit your architecture of choice (find them at [github releases](https://github.com/Jeffail/leaps/releases)).
 
-Now lets copy this folder to somewhere memorable:
-
-`cp -R ./leaps /opt/leaps`
-
 And optionally add the directory `/opt/leaps/bin` to your PATH environment variable (otherwise you will need to run leaps with `/opt/leaps/bin/leaps`).
+
+`PATH=/opt/leaps/bin:$PATH`
 
 ## Step two, configure leaps
 
 If we run leaps from `/opt/leaps/bin/leaps` (or wherever you placed it) then it will automatically select a `config.yaml` file in the parent directory (`/opt/leaps/config.yaml`). Let's copy this file from one of the examples:
 
 ```bash
-cp /opt/leaps/config/leaps_share.yaml /opt/leaps/config.yaml
+cp ./config/leaps_share.yaml ./config.yaml
 ```
 
-Read the new config and you should see:
-
-```yaml
-logger:
-  prefix: '[leaps]'
-stats:
-  prefix: leaps
-  retain_internal: true
-storage:
-  type: file
-  store_directory: .
-authenticator:
-  type: file
-  file_config:
-    share_path: .
-    path: /files
-http_server:
-  static_path: /
-  socket_path: /socket
-  address: :8001
-  www_dir: ../static/share_dir
-```
-
-The values `storage.store_directory` and `authenticator.file_config.share_path` should both point to our desired share path. Right now it's set to share whichever directory leaps is run in since it is relative to the current working directory. You can change these values into any directory or file path, relative or absolute.
-
-The HTTP address to bind to is set with `http_server.address`. Currently we bind to port 8001, you might want to change this.
-
-Finally, the value `http_server.www_dir` points to a path containing our web client static files, this is instead relative to the leaps binary file. Leaps comes packed with a fully functional interface for editing local files in the ACE web editor, it uses a CDN to obtain the ACE js files. If you wish to download a local copy of these files you can do the following:
-
-```bash
-( cd /opt/leaps/static/share_dir && ./dl_ace.sh )
-```
+For more information about the values in this config file read the [Configuration page](https://github.com/Jeffail/leaps/wiki/Configuration). The jist of this config is that whenever we run the command `leaps` we begin sharing the files in our current working directory at `http://localhost:8001`.
 
 ## Step three, choose a directory to share
 
