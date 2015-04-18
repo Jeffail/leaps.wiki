@@ -8,23 +8,31 @@ Leaps has built in capabilities to share your local file system, this can be use
 ```bash
 wget https://github.com/Jeffail/leaps/releases/download/v0.3.0/leaps-linux_amd64.tar.gz -O leaps.tar.gz
 tar -xvf ./leaps.tar.gz
-cd leaps
 ```
 
 Here we have downloaded the linux 64-bit binary, change the url to suit your architecture of choice (find them at [github releases](https://github.com/Jeffail/leaps/releases)).
 
 Now lets copy this folder to somewhere memorable:
 
-`cp -R ./leaps /opt/leaps`
+```bash
+cp -R ./leaps /opt/leaps
+cd /opt/leaps
+```
 
 And optionally add the directory `/opt/leaps/bin` to your PATH environment variable (otherwise you will need to run leaps with `/opt/leaps/bin/leaps`).
+
+```bash
+PATH=$PATH:/opt/leaps/bin
+```
+
+Also add the above to $HOME/.profile to make sure it's set automatically.
 
 ## Step two, configure leaps
 
 If we run leaps from `/opt/leaps/bin/leaps` (or wherever you placed it) then it will automatically select a `config.yaml` file in the parent directory (`/opt/leaps/config.yaml`). Let's copy this file from one of the examples:
 
 ```bash
-cp /opt/leaps/config/leaps_share.yaml /opt/leaps/config.yaml
+cp ./config/leaps_share.yaml ./config.yaml
 ```
 
 Read the new config and you should see:
