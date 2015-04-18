@@ -20,6 +20,8 @@ And optionally add the directory `/opt/leaps/bin` to your PATH environment varia
 
 `PATH=/opt/leaps/bin:$PATH`
 
+Also add the above to ~/.profile to make sure it's set automatically.
+
 ## Step two, configure leaps
 
 If we run leaps from `/opt/leaps/bin/leaps` (or wherever you placed it) then it will automatically select a `config.yaml` file in the parent directory (`/opt/leaps/config.yaml`). Let's copy this file from one of the examples:
