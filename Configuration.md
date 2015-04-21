@@ -222,8 +222,12 @@ Whether to enable SSL, if set true then you must provide valid paths for the nex
 #### `http_server.ssl.certificate_path`
 The path of your certificate file.
 
+**NOTE:** If this path is relative then **the path will be resolved from the directory of the binary file**.
+
 #### `http_server.ssl.private_key_path`
 The path of your private key.
+
+**NOTE:** If this path is relative then **the path will be resolved from the directory of the binary file**.
 
 #### `http_server.basic_auth`
 A section determining whether basic auth should be mandated for both websocket and static file requests.
@@ -235,6 +239,8 @@ Set to true to enforce that all connecting clients are authenticated. This is ba
 
 #### `http_server.basic_auth.htpasswd_path`
 The path to a htpasswd file containing the user credentials of all clients of your leaps service. Currently only SHA1 hashes are supported.
+
+**NOTE:** If this path is relative then **the path will be resolved from the directory of the binary file**.
 
 ## Stats Server
 The `stats_server` section contains configuration for the statistics counting, and exposing through HTTP, of leaps.
