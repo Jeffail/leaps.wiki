@@ -113,7 +113,7 @@ And leaps will handle the rest.
 
 ## Logging
 
-Leaps currently only sends log events to stdout. Leaps supports seven log levels:
+Leaps will print log events above a certain threshold to stdout. Leaps supports seven log levels:
 - **FATAL**
 - **ERROR**
 - **WARN**
@@ -131,6 +131,8 @@ logger:
 
 Here we set it to INFO, which is also the default value.
 
+In the configuration file you can also specify a Riemann server address, if this is set then all log events are also sent to that Riemann server.
+
 ## Statistics Page
 
 Sometimes log events aren't enough to easily observe the performance and behaviour of your service, some internal events within leaps are tracked as statistics. To view the statistics leaps is designed to return a JSON structure of them through an HTTP GET request. The endpoint for the request is configured, and should always be hosted at a different port to the main service.
@@ -146,3 +148,5 @@ stats_server:
 ```
 
 This config uses the provided stats page at ./static/stats. With this configuration you can view the stats page at http://localhost:4040.
+
+In the configuration file you can also specify a Riemann server address, if this is set then all statistics are also sent to that Riemann server.

@@ -30,7 +30,10 @@ stats:
   job_buffer: 100
   prefix: service
   retain_internal: true
-  statsd_address: ""
+  push_interval_ms: 1000
+riemann:
+  address: ""
+  job_buffer: 100
 storage:
   type: memory
   name: ""
@@ -111,19 +114,28 @@ The maximum priority level of which log events should be emitted. Values can be 
 A true/false value indicating whether timestamps should be prepended to log entries.
 
 ## Stats
-The configuration options for the leaps stats system.
+The configuration options for the leaps stats system. Stats are recorded throughout the leaps service, and it is up to you whether these stats are pushed out into other services, retained internally, or discarded. If you configure a metrics/event logging service (riemann, for example) then stats are automatically dispatched to those services.
 
 #### `stats.job_buffer`
-The maximum number of internal stats jobs to buffer.
+The maximum number of internal stats jobs to buffer. This value can be ignored as it is used for more advanced performance tweaking.
 
 #### `stats.prefix`
 The prefix to use for all stats recording to distinguish them from other services.
 
 #### `stats.retain_internal`
-Choose whether or not to track stats. Set this to false if you do not intend to use stats.
+When you configure leaps to use an external metric/event aggregation service (such as Riemann) the stats collected will automatically be forwarded to those services. Leaps, however, also allows you to retain and aggregate those stats internally. These internally tracked satistics can be accessed through the `stats_server`, the configuration of which is outlined below.
 
-#### `stats.statsd_address`
-Currently not implemented
+#### `stats.push_interval_ms`
+Choose how often, in milliseconds, statistics should be pushed out to any metric/event logging platforms that are configured.
+
+## Riemann
+Both statistics and log events can be dispatched to a Riemann service when the address is provided below. Statistics/metrics are sent as events with the tag "stat".
+
+#### `riemann.address`
+The address (host:port) of the Riemann service to connect to.
+
+#### `riemann.job_buffer`
+The maximum number of internal dispatch jobs to buffer. This value can be ignored as it is used for more advanced performance tweaking.
 
 ## Storage
 Determines how documents should be obtained and retained.
@@ -243,19 +255,19 @@ The path to a htpasswd file containing the user credentials of all clients of yo
 **NOTE:** If this path is relative then **the path will be resolved from the directory of the binary file**.
 
 ## Stats Server
-The `stats_server` section contains configuration for the statistics counting, and exposing through HTTP, of leaps.
+The `stats_server` section contains configuration for the HTTP server used to expose internally collected leaps statistics. If you have set `stats.retain_internal` to `false` then this service will have nothing to expose.
 
 #### `stats_server.static_path`
-The url path to serve static files at.
+The url path to serve static files at. Use this for hosting your own custom statistics dashboards.
 
 #### `stats_server.stats_path`
-The url path to serve JSON formatted statistics at.
+The url path to serve JSON formatted statistics at. This is the actual endpoint for getting a live summary of leaps metrics.
 
 #### `stats_server.address`
 The address to bind to for leaps statistics (this should be a different port to the main service).
 
 #### `stats_server.www_dir`
-The directory to search for static files.
+The directory to search for static files. Use this for hosting your own custom statistics dashboards, an example can be found in `./static/stats`.
 
 **NOTE:** If this path is relative then **the path will be resolved from the directory of the binary file**.
 
