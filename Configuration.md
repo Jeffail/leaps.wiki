@@ -72,7 +72,7 @@ http_server:
   address: localhost:8080
   www_dir: ""
   binder:
-    bind_send_timeout_ms: 10
+    bind_send_timeout_ms: 100
   ssl:
     enabled: false
     certificate_path: ""
@@ -80,6 +80,18 @@ http_server:
   basic_auth:
     enabled: false
     htpasswd_path: ""
+admin_server:
+  path: /admin
+  address: ""
+  www_dir: ""
+  ssl:
+    enabled: false
+    certificate_path: ""
+    private_key_path: ""
+  basic_auth:
+    enabled: false
+    htpasswd_path: ""
+  request_timeout_s: 10
 stats_server:
   static_path: /
   stats_path: /stats
@@ -253,6 +265,52 @@ Set to true to enforce that all connecting clients are authenticated. This is ba
 The path to a htpasswd file containing the user credentials of all clients of your leaps service. Currently only SHA1 hashes are supported.
 
 **NOTE:** If this path is relative then **the path will be resolved from the directory of the binary file**.
+
+## Admin Server
+Leaps has the option to expose a server with some administrative endpoints for performing actions such as kicking users and getting full lists of all connected users per open document. The `admin_server` section contains configuration for this optional server.
+
+**WARNING:** These endpoints should not be exposed to end users of the service.
+
+#### `admin_server.path`
+The root path to service administrative endpoints from. For example, with the `.path` value `/admin` the endpoint `/kick_user` will become `/admin/kick_user`.
+
+#### `admin_server.address`
+The address to bind the service to. Be careful not to expose this server to remote clients.
+
+#### `admin_server.www_dir`
+The directory to search for static files, this is useful if you wish to write your own admin dashboard website.
+
+**NOTE:** If this path is relative then **the path will be resolved from the directory of the binary file**.
+
+#### `admin_server.ssl`
+A section determining whether SSL should be used for web requests.
+
+#### `admin_server.ssl.enabled`
+Whether to enable SSL, if set true then you must provide valid paths for the next two fields. When SSL is enabled it is enforced, and requests not over SSL are rejected.
+
+#### `admin_server.ssl.certificate_path`
+The path of your certificate file.
+
+**NOTE:** If this path is relative then **the path will be resolved from the directory of the binary file**.
+
+#### `admin_server.ssl.private_key_path`
+The path of your private key.
+
+**NOTE:** If this path is relative then **the path will be resolved from the directory of the binary file**.
+
+#### `admin_server.basic_auth`
+A section determining whether basic auth should be mandated for both websocket and static file requests.
+
+#### `admin_server.basic_auth.enabled`
+Set to true to enforce that all connecting clients are authenticated. This is basic auth, with passwords transfered as plain text, therefore it is recommended that you combine this option with SSL.
+
+#### `admin_server.basic_auth.htpasswd_path`
+The path to a htpasswd file containing the user credentials of all clients of your leaps service. Currently only SHA1 hashes are supported.
+
+**NOTE:** If this path is relative then **the path will be resolved from the directory of the binary file**.
+
+#### `admin_server.request_timeout_s`
+A general HTTP request timeout.
 
 ## Stats Server
 The `stats_server` section contains configuration for the HTTP server used to expose internally collected leaps statistics. If you have set `stats.retain_internal` to `false` then this service will have nothing to expose.
