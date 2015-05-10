@@ -34,7 +34,7 @@ For more information about the values in this config file read the [Configuratio
 
 ## Step three, choose a directory to share
 
-That's it, you should now be ready to run leaps for sharing files. Navigate to your source code and run leaps:
+That's it, you are now ready to share and edit files. Navigate to your source code and run leaps:
 
 ```
 $ cd ~/src/code/cool_project_to_share
