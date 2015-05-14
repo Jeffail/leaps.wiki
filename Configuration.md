@@ -262,7 +262,7 @@ A section determining whether basic auth should be mandated for both websocket a
 Set to true to enforce that all connecting clients are authenticated. This is basic auth, with passwords transfered as plain text, therefore it is recommended that you combine this option with SSL.
 
 #### `http_server.basic_auth.htpasswd_path`
-The path to a htpasswd file containing the user credentials of all clients of your leaps service. Currently only SHA1 hashes are supported.
+The path to a htpasswd file containing the user credentials of all clients of your leaps service. Currently only bcrypt and SHA1 hashes are supported.
 
 **NOTE:** If this path is relative then **the path will be resolved from the directory of the binary file**.
 
