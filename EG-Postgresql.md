@@ -107,7 +107,7 @@ Writing a client in leaps is very easy for simple use cases, and scales in compl
 				client.bind_textarea(document.getElementById("test"));
 
 				client.on("connect", function() {
-					client.join_document("example_doc");
+					client.join_document("anon", "", "example_doc");
 				});
 
 				client.connect("ws://" + window.location.host + "/socket");

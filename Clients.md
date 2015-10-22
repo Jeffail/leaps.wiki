@@ -13,7 +13,7 @@ var client = new leap_client();
 window.onload = function() {
 
 	client.on("connect", function() {
-		client.join_document("test_document");
+		client.join_document("username", "ignored_auth_token", "test_document");
 	});
 
 	client.connect("ws://" + window.location.host + "/socket");
@@ -154,11 +154,11 @@ Arguments:
 
 ## User Authentication
 
-There are multiple solutions for adding user authorization when connecting to documents through leaps. When an authentication method is being used you must provide a user token when joining or creating documents. This is given as a second arguement to the join\_document and create\_document methods like so:
+There are multiple solutions for adding user authorization when connecting to documents through leaps. When an authentication method is being used you must provide a user token when joining or creating documents. This is given along with your username as a second argument to the join\_document and create\_document methods like so:
 
 ```JavaScript
 leaps_client.on("connect", function() {
-	leaps_client.join_document("test_document", user_token);
+	leaps_client.join_document("username", "auth_token", "test_document");
 });
 ```
 
@@ -170,15 +170,15 @@ It's possible to send metadata from one user to all other users connected to a d
 
 ```JavaScript
 leaps_client.on("user", function(user_update) {
-	if ( 'string' === typeof user_update.message ) {
-		var metadata = JSON.parse(user_update.message);
-		console.log("Username: " + metadata.username + ", Message: " + metadata.text);
+	if ( 'string' === typeof user_update.message.content ) {
+		var metadata = JSON.parse(user_update.message.content);
+		console.log("Tag: " + metadata.tag + ", Message: " + metadata.text);
 	}
 });
 
 // Dispatched to all other users
 leaps_client.send_message(JSON.stringify({
-	username: "edgyteenager",
+	tag: "edgyteenager",
 	text: "Life is so pointless..."
 });
 ```
@@ -212,9 +212,14 @@ A transform is an object describing a specific change of a document. The object 
 A user object always contains a 'user_id' field and the boolean field 'active', all other fields are optional and should be validated as existing before using.
 ```JavaScript
 {
-	user_id: "3h45k3j4hk45h6jk54h6", // string, the id of this user
-	active: true,                    // bool, a flag indicating whether this user is currently connected
-	position: 5,                     // int, the latest cursor position of this user
-	message: "hello world"           // string, a message sent to other users of the document
+	client : {
+		user_id: "jeffail",                // string, the id/username of this user
+		session_id: "3h45k3j4hk45h6jk54h6" // string, the session_id of this user, unique per connection
+	},
+	message : {
+		active: true,                      // bool, a flag indicating whether this user is currently connected
+		position: 5,                       // int, the latest cursor position of this user
+		contente: "hello world"            // string, a message sent to other users of the document
+	}
 }
 ```
