@@ -26,14 +26,15 @@ logger:
   prefix: '[service]'
   log_level: INFO
   add_timestamp: true
-stats:
-  job_buffer: 100
-  prefix: service
-  retain_internal: true
-  push_interval_ms: 1000
-riemann:
-  address: ""
-  job_buffer: 100
+metrics:
+  prefix: metrics
+  riemann:
+    enabled: false
+    server: ""
+    ttl: 5
+    tags:
+    - service
+    flush_interval: 2s
 storage:
   type: memory
   name: ""
@@ -82,7 +83,7 @@ http_server:
     htpasswd_path: ""
 admin_server:
   path: /admin
-  address: ""
+  address: "localhost:4040"
   www_dir: ""
   ssl:
     enabled: false
@@ -91,13 +92,6 @@ admin_server:
   basic_auth:
     enabled: false
     htpasswd_path: ""
-  request_timeout_s: 10
-stats_server:
-  static_path: /
-  stats_path: /stats
-  address: localhost:4040
-  www_dir: ""
-  stat_timeout_ms: 200
   request_timeout_s: 10
 ```
 
@@ -125,29 +119,29 @@ The maximum priority level of which log events should be emitted. Values can be 
 #### `logger.add_timestamp`
 A true/false value indicating whether timestamps should be prepended to log entries.
 
-## Stats
+## Metrics
 The configuration options for the leaps stats system. Stats are recorded throughout the leaps service, and it is up to you whether these stats are pushed out into other services, retained internally, or discarded. If you configure a metrics/event logging service (riemann, for example) then stats are automatically dispatched to those services.
 
-#### `stats.job_buffer`
-The maximum number of internal stats jobs to buffer. This value can be ignored as it is used for more advanced performance tweaking.
-
-#### `stats.prefix`
+#### `metrics.prefix`
 The prefix to use for all stats recording to distinguish them from other services.
-
-#### `stats.retain_internal`
-When you configure leaps to use an external metric/event aggregation service (such as Riemann) the stats collected will automatically be forwarded to those services. Leaps, however, also allows you to retain and aggregate those stats internally. These internally tracked satistics can be accessed through the `stats_server`, the configuration of which is outlined below.
-
-#### `stats.push_interval_ms`
-Choose how often, in milliseconds, statistics should be pushed out to any metric/event logging platforms that are configured.
 
 ## Riemann
 Both statistics and log events can be dispatched to a Riemann service when the address is provided below. Statistics/metrics are sent as events with the tag "stat".
 
-#### `riemann.address`
+#### `metrics.riemann.enabled`
+True/false, whether or not a riemann service should be connected to.
+
+#### `metrics.riemann.server`
 The address (host:port) of the Riemann service to connect to.
 
-#### `riemann.job_buffer`
-The maximum number of internal dispatch jobs to buffer. This value can be ignored as it is used for more advanced performance tweaking.
+#### `metrics.riemann.ttl`
+The default TTL (Time to live) of a riemann event sent from leaps.
+
+#### `metrics.riemann.tags`
+An array of tags to append to every riemann event sent from leaps.
+
+#### `metrics.riemann.flush_interval`
+The period of time whereby events should be flushed and dispatched to the riemann service.
 
 ## Storage
 Determines how documents should be obtained and retained.
@@ -267,7 +261,7 @@ The path to a htpasswd file containing the user credentials of all clients of yo
 **NOTE:** If this path is relative then **the path will be resolved from the directory of the binary file**.
 
 ## Admin Server
-Leaps has the option to expose a server with some administrative endpoints for performing actions such as kicking users and getting full lists of all connected users per open document. The `admin_server` section contains configuration for this optional server.
+Leaps has the option to expose a server with some administrative endpoints for performing actions such as reading metrics as a JSON blob, kicking users and getting full lists of all connected users per open document. The `admin_server` section contains configuration for this optional server.
 
 **WARNING:** These endpoints should not be exposed to end users of the service.
 
@@ -310,27 +304,4 @@ The path to a htpasswd file containing the user credentials of all clients of yo
 **NOTE:** If this path is relative then **the path will be resolved from the directory of the binary file**.
 
 #### `admin_server.request_timeout_s`
-A general HTTP request timeout.
-
-## Stats Server
-The `stats_server` section contains configuration for the HTTP server used to expose internally collected leaps statistics. If you have set `stats.retain_internal` to `false` then this service will have nothing to expose.
-
-#### `stats_server.static_path`
-The url path to serve static files at. Use this for hosting your own custom statistics dashboards.
-
-#### `stats_server.stats_path`
-The url path to serve JSON formatted statistics at. This is the actual endpoint for getting a live summary of leaps metrics.
-
-#### `stats_server.address`
-The address to bind to for leaps statistics (this should be a different port to the main service).
-
-#### `stats_server.www_dir`
-The directory to search for static files. Use this for hosting your own custom statistics dashboards, an example can be found in `./static/stats`.
-
-**NOTE:** If this path is relative then **the path will be resolved from the directory of the binary file**.
-
-#### `stats_server.stat_timeout_ms`
-A timeout for waiting for a stats response from the internal process.
-
-#### `stats_server.request_timeout_s`
 A general HTTP request timeout.

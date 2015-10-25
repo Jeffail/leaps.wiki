@@ -219,7 +219,7 @@ A user object always contains a 'user_id' field and the boolean field 'active', 
 	message : {
 		active: true,                      // bool, a flag indicating whether this user is currently connected
 		position: 5,                       // int, the latest cursor position of this user
-		contente: "hello world"            // string, a message sent to other users of the document
+		content: "hello world"             // string, a message sent to other users of the document
 	}
 }
 ```
