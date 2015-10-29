@@ -89,7 +89,21 @@ There is currently only one configurable solution for sharing session keys with 
 
 ### Redis Authentication
 
-Your authentication service can share session keys through Redis, to do this you store a new key/value pair where the value is the ID of the target document the client wishes to access. When a client then connects to leaps it provides the key as well as the document ID, and leaps validates this key before deleting it.
+Leaps can be configured to use Redis for authentication. A service can provide an access token to leaps on behalf of a prospective user by adding a single key to the shared redis instance that outlines the type of access to be provided.
+
+The key should be the unique, one-use access token that is also shared with the user. The value is a JSON blob that details the credentials and access level of the authentication:
+
+Key:   `<token>`
+Value: `{ "access_level":"<access_level>", "user_id":"<user_id>", "document_id":"<document_id>" }`
+
+<token>        The shared token that the user is also given and subsequently provides to leaps.
+<access_level> The access level that your service wishes to grant the user.
+<user_id>      The id of the authenticated user.
+<document_id>  The id of the document, omit or leave this blank if you are granting CREATE access.
+
+The options for <access_level> are `CREATE`, `EDIT` and `READ`.
+
+Once leaps has read and verified the auth token it will delete the key. Key/value pairs should have a TTL such that they will expire if not used.
 
 Your configuration for leaps should direct towards the Redis service, here's an example config:
 
@@ -106,7 +120,7 @@ Here we have specified that we wish to use the "redis" type of authenticator, an
 On the client side we need to obtain the auth key and then provide it as part of our join_document call:
 
 ```JavaScript
-leaps_client.join_document(document_id, session_key);
+leaps_client.join_document(user_id, auth_key, document_id);
 ```
 
 And leaps will handle the rest.
@@ -130,8 +144,6 @@ logger:
 ```
 
 Here we set it to INFO, which is also the default value.
-
-In the configuration file you can also specify a Riemann server address, if this is set then all log events are also sent to that Riemann server.
 
 ## Metrics Page
 
